@@ -1,0 +1,487 @@
+<div id="esp">
+<style>
+#esp{font-family:system-ui,sans-serif;max-width:850px;margin:auto;color:#1f2937;text-align:left}
+#esp h2{background:#166534;color:#fff;padding:10px 16px;border-radius:8px;margin:24px 0 12px}
+#esp h3{color:#166534;border-bottom:2px solid #86efac;padding-bottom:4px;margin:20px 0 10px}
+#esp details{background:#f0fdf4;border:1px solid #bbf7d0;border-left:6px solid #22c55e;border-radius:8px;margin:8px 0;padding:12px 16px}
+#esp summary{cursor:pointer;font-weight:600;color:#14532d}
+#esp p{margin:10px 0 0;line-height:1.5}
+#esp b{color:#15803d}
+</style>
+
+<script type="text/plain" id="datos">
+Nivel 1
+1 Gestionar Ventas y Facturación
+•Descripción: Registra las ventas, cobra y emite el comprobante o factura.
+•Entradas: Solicitud de productos; datos de facturación y pago (Cliente); productos escaneados y tipo de venta (Empleado); datos y precios de productos (D3); datos del turno activo (D5); confirmación / datos de venta (D6); detalle registrado de venta (D7)
+•Salidas: Comprobante o factura (Cliente); consulta de productos y precios (D3); consulta de turno activo (D5); registro de venta y método de pago (D6); productos, cantidades y precios vendidos (D7); datos de ventas y pagos para arqueo (proceso 2)
+•Almacenes: D3 Producto, D5 Turno_Caja, D6 Venta, D7 Detalle_Venta
+2 Controlar Caja y Turnos
+•Descripción: Gestiona la apertura, los movimientos, el arqueo y el cierre de los turnos de caja.
+•Entradas: Solicitud de apertura y datos de arqueo (Empleado); solicitud de revisión de caja (Jefa); datos de ventas y pagos para arqueo (proceso 1); turnos y movimientos registrados (D5); ventas y métodos de pago (D6); datos de sucursal (D1); datos del empleado responsable (D2)
+•Salidas: Resultado del cierre de caja (Empleado); informe de arqueo y diferencias (Jefa); apertura, movimientos y cierre de turno (D5); consulta de ventas y pagos (D6); registro / actualización de sucursal (D1); registro / actualización de empleado (D2)
+•Almacenes: D1 Sucursal, D2 Usuario / Empleado, D5 Turno_Caja, D6 Venta
+3 Administrar Productos e Inventario
+•Descripción: Gestiona productos, sucursales, existencias y stock mínimo.
+•Entradas: Altas y modificaciones de productos / sucursales (Jefa); datos de sucursales (D1); catálogo, precios y datos de productos (D3); existencias y stock mínimo (D4); productos y cantidades vendidos (D7)
+•Salidas: Inventario y alertas de stock mínimo (Jefa); precios y disponibilidad (Empleado); registro / actualización de sucursales (D1); registro y actualización de productos (D3); actualización de existencias por sucursal (D4)
+•Almacenes: D1 Sucursal, D3 Producto, D4 Inventario_Sucursal, D7 Detalle_Venta
+4 Gestionar Compras, Proveedores y Vencimientos
+•Descripción: Gestiona proveedores, reposiciones, compras y productos por vencer.
+•Entradas: Solicitud / autorización de reposición (Jefa); confirmación, entrega y cambios por vencimiento (Proveedor); productos y fechas de vencimiento (D3); existencias por sucursal (D4); datos y políticas del proveedor (D8); historial de compras y reposiciones (D9)
+•Salidas: Informe de compras y productos vencidos (Jefa); orden de compra / reposición (Proveedor); ingreso de mercancía y ajuste de stock (D4); registro / actualización de proveedor (D8); registro de compras, recepción y vencimientos (D9)
+•Almacenes: D3 Producto, D4 Inventario_Sucursal, D8 Proveedor, D9 Compra
+5 Generar Reportes Gerenciales
+•Descripción: Elabora los reportes de ventas, inventario, caja y compras.
+•Entradas: Solicitud de reportes gerenciales (Jefa); información de sucursales (D1); catálogo de productos (D3); inventario por sucursal (D4); aperturas, cierres y arqueos (D5); ventas y métodos de pago (D6); detalle y cantidades vendidas (D7); compras, recepciones y vencimientos (D9)
+•Salidas: Reportes de ventas, inventario, caja y compras (Jefa)
+•Almacenes: D1 Sucursal, D3 Producto, D4 Inventario_Sucursal, D5 Turno_Caja, D6 Venta, D7 Detalle_Venta, D9 Compra
+Nivel 2
+Proceso 3
+3.1 Registrar y actualizar productos
+•Descripción: Registra productos nuevos y modifica los existentes.
+•Entradas: Datos y modificaciones de productos (Jefa)
+•Salidas: Registro y actualización de productos (D3)
+•Almacenes: D3 Producto
+3.2 Consultar catálogo y precios
+•Descripción: Atiende consultas de precios y disponibilidad.
+•Entradas: Solicitud de precios y disponibilidad (Empleado); datos del catálogo y precios (D3)
+•Salidas: Precios y disponibilidad (Empleado); consulta de productos y precios (D3)
+•Almacenes: D3 Producto
+3.3 Administrar sucursales
+•Descripción: Registra y actualiza las sucursales.
+•Entradas: Datos y modificaciones de sucursales (Jefa)
+•Salidas: Registro y actualización de sucursales (D1)
+•Almacenes: D1 Sucursal
+3.4 Controlar inventario por sucursal
+•Descripción: Actualiza las existencias de cada sucursal según las ventas.
+•Entradas: Datos de sucursales (D1); información de productos (D3); existencias por sucursal (D4); ventas registradas (D6); productos y cantidades vendidos (D7)
+•Salidas: Consulta y actualización de existencias (D4); existencias actualizadas y stock mínimo (3.5)
+•Almacenes: D1 Sucursal, D3 Producto, D4 Inventario_Sucursal, D6 Venta, D7 Detalle_Venta
+3.5 Controlar stock mínimo
+•Descripción: Detecta productos con stock mínimo y genera alertas.
+•Entradas: Existencias actualizadas y stock mínimo (3.4); existencias y niveles de stock (D4)
+•Salidas: Alertas e informe de productos con stock mínimo (Jefa)
+•Almacenes: D4 Inventario_Sucursal
+Proceso 4
+4.1 Administrar proveedores
+•Descripción: Registra y actualiza la información de proveedores.
+•Entradas: Datos y modificaciones de proveedor (Jefa); datos del proveedor (D8)
+•Salidas: Información de proveedores (Jefa); proveedor registrado o actualizado (D8)
+•Almacenes: D8 Proveedor
+4.2 Planificar reposición
+•Descripción: Determina las necesidades de reposición.
+•Entradas: Solicitud de reposición (Jefa); sucursales (D1); productos y stock mínimo (D3); existencias por sucursal (D4)
+•Salidas: Necesidades de reposición (4.3)
+•Almacenes: D1 Sucursal, D3 Producto, D4 Inventario_Sucursal
+4.3 Gestionar órdenes de compra
+•Descripción: Elabora, registra y envía las órdenes de compra.
+•Entradas: Necesidades de reposición (4.2); proveedor seleccionado (Jefa); historial de compras (D9)
+•Salidas: Orden de reposición (Proveedor); orden de compra registrada (D9)
+•Almacenes: D9 Compra
+4.4 Recibir mercadería y actualizar stock
+•Descripción: Recibe los pedidos y actualiza las existencias.
+•Entradas: Confirmación y entrega del pedido (Proveedor); orden de compra registrada (D9); existencias actuales (D4)
+•Salidas: Mercadería recibida y cantidades (D9); existencias actualizadas (D4)
+•Almacenes: D4 Inventario_Sucursal, D9 Compra
+4.5 Gestionar vencimientos y devoluciones
+•Descripción: Controla vencimientos y gestiona cambios o devoluciones.
+•Entradas: Confirmación de cambio o reposición (Proveedor); fechas de vencimiento (D3); existencias por sucursal (D4); compras y devoluciones anteriores (D9)
+•Salidas: Solicitud de cambio o reposición (Proveedor); informe de compras y vencimientos (Jefa); ajuste de existencias (D4); devoluciones o reemplazos (D9)
+•Almacenes: D3 Producto, D4 Inventario_Sucursal, D9 Compra
+Proceso 5
+5.1 Recibir y clasificar solicitud de reporte
+•Descripción: Recibe la solicitud y la deriva según el tipo de reporte.
+•Entradas: Solicitud de reporte (Jefa); datos de sucursal o filtro (D1)
+•Salidas: Solicitudes de reporte de ventas (5.2), inventario (5.3), caja (5.4), compras y vencimientos (5.5)
+•Almacenes: D1 Sucursal
+5.2 Generar reportes de ventas
+•Descripción: Elabora el reporte de ventas.
+•Entradas: Solicitud de reporte de ventas (5.1); registros de ventas (D6); detalle de productos vendidos (D7)
+•Salidas: Reporte de ventas (5.6)
+•Almacenes: D6 Venta, D7 Detalle_Venta
+5.3 Generar reportes de inventario
+•Descripción: Elabora el reporte de inventario.
+•Entradas: Solicitud de reporte de inventario (5.1); datos y clasificación de productos (D3); existencias por sucursal (D4)
+•Salidas: Reporte de inventario (5.6)
+•Almacenes: D3 Producto, D4 Inventario_Sucursal
+5.4 Generar reportes de caja y turnos
+•Descripción: Elabora el reporte de caja y turnos.
+•Entradas: Solicitud de reporte de caja (5.1); aperturas, cierres y movimientos de caja (D5)
+•Salidas: Reporte de caja y turnos (5.6)
+•Almacenes: D5 Turno_Caja
+5.5 Generar reportes de compras, proveedores y vencimientos
+•Descripción: Elabora el reporte de compras, proveedores y vencimientos.
+•Entradas: Solicitud de reporte de compras y vencimientos (5.1); compras y devoluciones registradas (D9); datos de proveedores (D8)
+•Salidas: Reporte de compras y vencimientos (5.6)
+•Almacenes: D8 Proveedor, D9 Compra
+5.6 Consolidar y entregar reportes gerenciales
+•Descripción: Reúne los reportes y los entrega a la Jefa.
+•Entradas: Reportes de ventas (5.2), inventario (5.3), caja y turnos (5.4), compras y vencimientos (5.5)
+•Salidas: Reportes gerenciales solicitados (Jefa)
+•Almacenes: Ninguno
+Nivel 3
+3.1 Registrar y actualizar productos
+3.1.1 Recibir datos del producto
+•Descripción: Recibe los datos del producto a registrar o modificar.
+•Entradas: Datos del producto (Jefa); datos para corregir (3.1.2)
+•Salidas: Información recibida (3.1.2)
+•Almacenes: Ninguno
+3.1.2 Validar información del producto
+•Descripción: Verifica la información recibida del producto.
+•Entradas: Información recibida (3.1.1)
+•Salidas: Datos validados (3.1.3); datos para corregir (3.1.1)
+•Almacenes: Ninguno
+3.1.3 Registrar o modificar producto
+•Descripción: Guarda un producto nuevo o actualiza uno existente.
+•Entradas: Datos validados (3.1.2); datos del producto encontrado (D3)
+•Salidas: Consulta de producto existente y registro o actualización (D3); resultado del registro o modificación (3.1.4)
+•Almacenes: D3 Producto
+3.1.4 Confirmar operación
+•Descripción: Informa el resultado de la operación.
+•Entradas: Resultado del registro o modificación (3.1.3)
+•Salidas: Confirmación o errores encontrados (Jefa)
+•Almacenes: Ninguno
+3.2 Consultar catálogo y precios
+3.2.1 Recibir solicitud de consulta
+•Descripción: Recibe las consultas sobre catálogo, precios o disponibilidad.
+•Entradas: Solicitud de consulta de catálogo (Jefa); solicitud de precios o disponibilidad (Empleado)
+•Salidas: Datos de consulta (3.2.2)
+•Almacenes: Ninguno
+3.2.2 Identificar producto
+•Descripción: Determina el producto consultado.
+•Entradas: Datos de consulta (3.2.1)
+•Salidas: Código o descripción del producto (3.2.3)
+•Almacenes: Ninguno
+3.2.3 Consultar información del producto
+•Descripción: Obtiene datos, precio vigente y existencias del producto.
+•Entradas: Código o descripción del producto (3.2.2); datos del producto y precio vigente (D3); existencias disponibles (D4)
+•Salidas: Consulta de datos y precios (D3); consulta de existencias por sucursal (D4); información consultada (3.2.4)
+•Almacenes: D3 Producto, D4 Inventario_Sucursal
+3.2.4 Entregar información
+•Descripción: Presenta el resultado de la consulta al solicitante.
+•Entradas: Información consultada (3.2.3)
+•Salidas: Información de catálogo (Jefa); precios y disponibilidad (Empleado)
+•Almacenes: Ninguno
+3.3 Administrar sucursales
+3.3.1 Recibir datos de sucursal
+•Descripción: Recibe los datos de la sucursal a registrar o modificar.
+•Entradas: Datos de la sucursal (Jefa); datos para corregir (3.3.2)
+•Salidas: Información recibida (3.3.2)
+•Almacenes: Ninguno
+3.3.2 Validar información de sucursal
+•Descripción: Verifica la información recibida de la sucursal.
+•Entradas: Información recibida (3.3.1)
+•Salidas: Datos validados (3.3.3); datos para corregir (3.3.1)
+•Almacenes: Ninguno
+3.3.3 Registrar o modificar sucursal
+•Descripción: Guarda una sucursal nueva o actualiza una existente.
+•Entradas: Datos validados (3.3.2); datos de sucursal encontrada (D1)
+•Salidas: Consulta de sucursal existente y registro o actualización (D1); resultado de operación (3.3.4)
+•Almacenes: D1 Sucursal
+3.3.4 Confirmar operación
+•Descripción: Informa el resultado de la operación.
+•Entradas: Resultado de operación (3.3.3)
+•Salidas: Confirmación o errores encontrados (Jefa)
+•Almacenes: Ninguno
+3.4 Controlar inventario por sucursal
+3.4.1 Identificar sucursal y productos
+•Descripción: Determina la sucursal y los productos a controlar.
+•Entradas: Datos de sucursales (D1); catálogo de productos (D3)
+•Salidas: Datos de sucursal y productos (3.4.3)
+•Almacenes: D1 Sucursal, D3 Producto
+3.4.2 Obtener movimientos de ventas
+•Descripción: Recupera las ventas que afectan al inventario.
+•Entradas: Ventas registradas (D6); productos y cantidades vendidas (D7)
+•Salidas: Información de movimientos (3.4.3)
+•Almacenes: D6 Venta, D7 Detalle_Venta
+3.4.3 Calcular nuevas existencias
+•Descripción: Recalcula las existencias según los movimientos.
+•Entradas: Datos de sucursal y productos (3.4.1); información de movimientos (3.4.2); existencias actuales (D4)
+•Salidas: Existencias recalculadas (3.4.4)
+•Almacenes: D4 Inventario_Sucursal
+3.4.4 Actualizar inventario
+•Descripción: Guarda las existencias recalculadas.
+•Entradas: Existencias recalculadas (3.4.3)
+•Salidas: Actualización de existencias por sucursal (D4)
+•Almacenes: D4 Inventario_Sucursal
+3.5 Controlar stock mínimo
+3.5.1 Consultar existencias y stock mínimo
+•Descripción: Obtiene los parámetros de stock mínimo y solicita las existencias.
+•Entradas: Solicitud de consulta de stock mínimo (Jefa); parámetros y stock mínimo por producto (D3)
+•Salidas: Solicitud de existencias por sucursal (D4); datos de stock mínimo y existencias (3.5.2)
+•Almacenes: D3 Producto, D4 Inventario_Sucursal
+3.5.2 Comparar stock actual con mínimo
+•Descripción: Compara las existencias actuales con el mínimo definido.
+•Entradas: Datos de stock mínimo y existencias (3.5.1); existencias actuales por sucursal (D4)
+•Salidas: Resultado de comparación (3.5.3)
+•Almacenes: D4 Inventario_Sucursal
+3.5.3 Identificar productos con bajo stock
+•Descripción: Selecciona los productos por debajo o cerca del mínimo.
+•Entradas: Resultado de comparación (3.5.2)
+•Salidas: Productos por debajo o cerca del mínimo (3.5.4)
+•Almacenes: Ninguno
+3.5.4 Generar alertas e informe
+•Descripción: Elabora las alertas y el informe de stock mínimo.
+•Entradas: Productos por debajo o cerca del mínimo (3.5.3)
+•Salidas: Alertas e informe de stock mínimo (Jefa)
+•Almacenes: Ninguno
+4.1 Administrar proveedores
+4.1.1 Recibir datos del proveedor
+•Descripción: Recibe los datos del proveedor a registrar o modificar.
+•Entradas: Datos y modificaciones de proveedor (Jefa)
+•Salidas: Datos recibidos del proveedor (4.1.2)
+•Almacenes: Ninguno
+4.1.2 Validar información del proveedor
+•Descripción: Verifica los datos del proveedor.
+•Entradas: Datos recibidos del proveedor (4.1.1)
+•Salidas: Información del proveedor para validación (4.1.3); datos inválidos o incompletos (4.1.4)
+•Almacenes: Ninguno
+4.1.3 Registrar o modificar proveedor
+•Descripción: Guarda un proveedor nuevo o actualiza uno existente.
+•Entradas: Información del proveedor para validación (4.1.2); datos existentes del proveedor (D8)
+•Salidas: Datos del proveedor registrados o actualizados (D8); datos registrados o modificados (4.1.4)
+•Almacenes: D8 Proveedor
+4.1.4 Confirmar operación
+•Descripción: Informa el resultado o pide correcciones.
+•Entradas: Datos registrados o modificados (4.1.3); datos inválidos o incompletos (4.1.2)
+•Salidas: Confirmación de registro o modificación; comunicación de errores o solicitud de corrección (Jefa)
+•Almacenes: Ninguno
+4.2 Planificar reposición
+4.2.1 Recibir solicitud de reposición
+•Descripción: Recibe el pedido de planificar la reposición.
+•Entradas: Solicitud de reposición (Jefa)
+•Salidas: Solicitud recibida (4.2.2)
+•Almacenes: Ninguno
+4.2.2 Consultar datos de productos y sucursales
+•Descripción: Reúne los datos necesarios para el análisis.
+•Entradas: Solicitud recibida (4.2.1); productos y stock mínimo (D3); datos de sucursales (D1)
+•Salidas: Datos consultados (4.2.3)
+•Almacenes: D1 Sucursal, D3 Producto
+4.2.3 Analizar existencias y calcular necesidades
+•Descripción: Determina qué productos y cantidades reponer.
+•Entradas: Datos consultados (4.2.2); existencias por sucursal (D4)
+•Salidas: Necesidades de reposición (4.2.4)
+•Almacenes: D4 Inventario_Sucursal
+4.2.4 Comunicar necesidades de reposición
+•Descripción: Presenta a la Jefa el resultado de la planificación.
+•Entradas: Necesidades de reposición (4.2.3)
+•Salidas: Resultado de planificación (Jefa)
+•Almacenes: Ninguno
+4.3 Gestionar órdenes de compra
+4.3.1 Recibir necesidades y proveedor elegido
+•Descripción: Recibe lo que se debe comprar y a quién.
+•Entradas: Necesidades de reposición y proveedor seleccionado (Jefa)
+•Salidas: Datos para elaborar la orden (4.3.2)
+•Almacenes: Ninguno
+4.3.2 Consultar historial de compras
+•Descripción: Revisa las compras anteriores.
+•Entradas: Datos para elaborar la orden (4.3.1); historial de compras (D9)
+•Salidas: Antecedentes de compra (4.3.3)
+•Almacenes: D9 Compra
+4.3.3 Preparar orden de compra
+•Descripción: Elabora la orden de compra.
+•Entradas: Antecedentes de compra (4.3.2)
+•Salidas: Orden de compra elaborada (4.3.4)
+•Almacenes: Ninguno
+4.3.4 Registrar y enviar orden de compra
+•Descripción: Guarda la orden y la envía al proveedor.
+•Entradas: Orden de compra elaborada (4.3.3)
+•Salidas: Orden de compra registrada (D9); orden de reposición (Proveedor); confirmación de orden emitida (Jefa)
+•Almacenes: D9 Compra
+4.4 Recibir mercadería y actualizar stock
+4.4.1 Recibir mercadería y documentación
+•Descripción: Recibe el pedido entregado y sus documentos.
+•Entradas: Confirmación y entrega del pedido (Proveedor)
+•Salidas: Mercadería y documentos recibidos (4.4.2)
+•Almacenes: Ninguno
+4.4.2 Verificar entrega con orden de compra
+•Descripción: Contrasta lo entregado con lo pedido.
+•Entradas: Mercadería y documentos recibidos (4.4.1); orden de compra registrada (D9)
+•Salidas: Resultado de verificación (4.4.3)
+•Almacenes: D9 Compra
+4.4.3 Registrar mercadería y cantidades recibidas
+•Descripción: Registra lo recibido y sus cantidades.
+•Entradas: Resultado de verificación (4.4.2)
+•Salidas: Mercadería recibida y cantidades (4.4.4)
+•Almacenes: Ninguno
+4.4.4 Actualizar existencias de la sucursal
+•Descripción: Suma lo recibido al stock y comunica la recepción.
+•Entradas: Mercadería recibida y cantidades (4.4.3)
+•Salidas: Existencias actualizadas (D4); aviso de recepción o diferencias (Proveedor)
+•Almacenes: D4 Inventario_Sucursal
+4.5 Gestionar vencimientos y devoluciones
+4.5.1 Identificar productos próximos a vencer
+•Descripción: Detecta los productos que requieren revisión por vencimiento.
+•Entradas: Solicitud o aviso de revisión (Jefa)
+•Salidas: Productos identificados (4.5.2)
+•Almacenes: Ninguno
+4.5.2 Verificar existencias y compras relacionadas
+•Descripción: Comprueba stock, vencimientos y antecedentes de compra.
+•Entradas: Productos identificados (4.5.1); fechas de vencimiento (D3); existencias por sucursal (D4); compras y devoluciones anteriores (D9)
+•Salidas: Productos y antecedentes verificados (4.5.3)
+•Almacenes: D3 Producto, D4 Inventario_Sucursal, D9 Compra
+4.5.3 Registrar devolución y ajustar inventario
+•Descripción: Registra la devolución o reemplazo y ajusta el stock.
+•Entradas: Productos y antecedentes verificados (4.5.2)
+•Salidas: Devolución o reemplazo registrado (D9); ajuste de existencias (D4); datos de devolución o reemplazo (4.5.4)
+•Almacenes: D4 Inventario_Sucursal, D9 Compra
+4.5.4 Coordinar con proveedor e informar a Jefa
+•Descripción: Gestiona el cambio con el proveedor y reporta a la Jefa.
+•Entradas: Datos de devolución o reemplazo (4.5.3); confirmación de cambio o reposición (Proveedor)
+•Salidas: Solicitud de cambio o reposición (Proveedor); informe de compras y vencimientos (Jefa)
+•Almacenes: Ninguno
+5.1 Recibir y clasificar solicitud de reporte
+5.1.1 Recibir solicitud de reporte
+•Descripción: Recibe el pedido de un reporte.
+•Entradas: Solicitud de reporte (Jefa)
+•Salidas: Solicitud recibida (5.1.2)
+•Almacenes: Ninguno
+5.1.2 Identificar tipo de reporte
+•Descripción: Clasifica la solicitud según el tipo de reporte.
+•Entradas: Solicitud recibida (5.1.1)
+•Salidas: Tipo de reporte identificado (5.1.3)
+•Almacenes: Ninguno
+5.1.3 Verificar filtros y alcance
+•Descripción: Comprueba las sucursales y filtros del reporte.
+•Entradas: Tipo de reporte identificado (5.1.2); sucursales disponibles (D1)
+•Salidas: Comunicar a las sucursales (D1)
+•Almacenes: D1 Sucursal
+5.2 Generar reportes de ventas
+5.2.1 Recibir solicitud de ventas
+•Descripción: Recibe la solicitud del reporte de ventas.
+•Entradas: Solicitud de reporte de ventas (5.1)
+•Salidas: Solicitud y parámetros del reporte (5.2.2)
+•Almacenes: Ninguno
+5.2.2 Consultar ventas y detalles
+•Descripción: Recupera las ventas y su detalle.
+•Entradas: Solicitud y parámetros del reporte (5.2.1); datos de consulta 1 (D6); datos de consulta 2 (D7)
+•Salidas: Datos recuperados (5.2.3)
+•Almacenes: D6 Venta, D7 Detalle_Venta
+5.2.3 Calcular indicadores de ventas
+•Descripción: Calcula los indicadores de ventas.
+•Entradas: Datos recuperados (5.2.2)
+•Salidas: Resultados procesados (5.2.4)
+•Almacenes: Ninguno
+5.2.4 Preparar reporte de ventas
+•Descripción: Elabora el reporte de ventas.
+•Entradas: Resultados procesados (5.2.3)
+•Salidas: Reporte de ventas (5.6)
+•Almacenes: Ninguno
+5.3 Generar reportes de inventario
+5.3.1 Recibir solicitud de inventario
+•Descripción: Recibe la solicitud del reporte de inventario.
+•Entradas: Solicitud de reporte de inventario (5.1)
+•Salidas: Solicitud y parámetros del reporte (5.3.2)
+•Almacenes: Ninguno
+5.3.2 Consultar productos y existencias
+•Descripción: Recupera productos y existencias.
+•Entradas: Solicitud y parámetros del reporte (5.3.1); datos de consulta 1 (D3); datos de consulta 2 (D4)
+•Salidas: Datos recuperados (5.3.3)
+•Almacenes: D3 Producto, D4 Inventario_Sucursal
+5.3.3 Analizar stock y existencias por sucursal
+•Descripción: Analiza el stock de cada sucursal.
+•Entradas: Datos recuperados (5.3.2)
+•Salidas: Resultados procesados (5.3.4)
+•Almacenes: Ninguno
+5.3.4 Preparar reporte de inventario
+•Descripción: Elabora el reporte de inventario.
+•Entradas: Resultados procesados (5.3.3)
+•Salidas: Reporte de inventario (5.6)
+•Almacenes: Ninguno
+5.4 Generar reportes de caja y turnos
+5.4.1 Recibir solicitud de caja y turnos
+•Descripción: Recibe la solicitud del reporte de caja.
+•Entradas: Solicitud de reporte de caja (5.1)
+•Salidas: Solicitud y parámetros del reporte (5.4.2)
+•Almacenes: Ninguno
+5.4.2 Consultar turnos y movimientos
+•Descripción: Recupera los turnos y movimientos de caja.
+•Entradas: Solicitud y parámetros del reporte (5.4.1); registros para consulta (D5)
+•Salidas: Datos recuperados (5.4.3)
+•Almacenes: D5 Turno_Caja
+5.4.3 Calcular totales y resumen de caja
+•Descripción: Calcula los totales y el resumen de caja.
+•Entradas: Datos recuperados (5.4.2)
+•Salidas: Resultados procesados (5.4.4)
+•Almacenes: Ninguno
+5.4.4 Preparar reporte de caja y turnos
+•Descripción: Elabora el reporte de caja y turnos.
+•Entradas: Resultados procesados (5.4.3)
+•Salidas: Reporte de caja y turnos (5.6)
+•Almacenes: Ninguno
+5.5 Generar reportes de compras, proveedores y vencimientos
+5.5.1 Recibir solicitud de compras y proveedores
+•Descripción: Recibe la solicitud del reporte de compras.
+•Entradas: Solicitud de reporte de compras y vencimientos (5.1)
+•Salidas: Solicitud y parámetros del reporte (5.5.2)
+•Almacenes: Ninguno
+5.5.2 Consultar compras y proveedores
+•Descripción: Recupera los datos de compras y proveedores.
+•Entradas: Solicitud y parámetros del reporte (5.5.1); datos de consultas (D9); datos de consulta (D8)
+•Salidas: Datos recuperados (5.5.3)
+•Almacenes: D8 Proveedor, D9 Compra
+5.5.3 Organizar datos de compras y vencimientos
+•Descripción: Ordena la información de compras y vencimientos.
+•Entradas: Datos recuperados (5.5.2)
+•Salidas: Resultados procesados (5.5.4)
+•Almacenes: Ninguno
+5.5.4 Preparar reporte de compras y proveedores
+•Descripción: Elabora el reporte de compras y proveedores.
+•Entradas: Resultados procesados (5.5.3)
+•Salidas: Reporte de compras y vencimientos (5.6)
+•Almacenes: Ninguno
+5.6 Consolidar y entregar reportes gerenciales
+5.6.1 Recibir reportes parciales
+•Descripción: Reúne los reportes de cada área.
+•Entradas: Reportes de ventas, inventario, caja y turnos, y compras y vencimientos (5.2 a 5.5)
+•Salidas: Reportes parciales recibidos (5.6.2)
+•Almacenes: Ninguno
+5.6.2 Integrar y consolidar resultados
+•Descripción: Une los reportes parciales.
+•Entradas: Reportes parciales recibidos (5.6.1)
+•Salidas: Información consolidada (5.6.3)
+•Almacenes: Ninguno
+5.6.3 Dar formato al reporte gerencial
+•Descripción: Prepara la presentación del reporte.
+•Entradas: Información consolidada (5.6.2)
+•Salidas: Reporte gerencial preparado (5.6.4)
+•Almacenes: Ninguno
+5.6.4 Entregar reporte a la Jefa
+•Descripción: Entrega el reporte solicitado.
+•Entradas: Reporte gerencial preparado (5.6.3)
+•Salidas: Reportes gerenciales solicitados (Jefa)
+•Almacenes: Ninguno
+</script>
+
+<div id="fichas"></div>
+
+<script>
+(function(){
+  var caja = document.getElementById("fichas");
+  document.getElementById("datos").textContent.split("\n").forEach(function(linea){
+    var t = linea.replace(/^[\s•\-#]+/, "").trim();
+    var campo = t.match(/^(Descripción|Entradas|Salidas|Almacenes):(.*)$/);
+    var ultima = caja.lastElementChild;
+    if (/^Nivel \d/.test(t)) {
+      caja.appendChild(document.createElement("h2")).textContent = t;
+    } else if (/^\d+(\.\d+)* /.test(t)) {
+      var d = caja.appendChild(document.createElement("details"));
+      d.appendChild(document.createElement("summary")).textContent = t;
+    } else if (campo && ultima && ultima.tagName === "DETAILS") {
+      var p = ultima.appendChild(document.createElement("p"));
+      p.appendChild(document.createElement("b")).textContent = campo[1] + ": ";
+      p.appendChild(document.createTextNode(campo[2]));
+    }
+  });
+  // Los títulos de grupo (sin campos) pasan a ser subtítulos
+  caja.querySelectorAll("details").forEach(function(d){
+    if (!d.querySelector("p")) {
+      var h = document.createElement("h3");
+      h.textContent = d.textContent;
+      d.replaceWith(h);
+    }
+  });
+})();
+</script>
+</div>
