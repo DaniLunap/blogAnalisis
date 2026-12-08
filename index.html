@@ -261,8 +261,6 @@
             <ul class="dropdown-menu">
               <li><a class="dropdown-item" href="#dcu" data-ir="dcu">DCU · Diagrama de casos de uso</a></li>
               <li><a class="dropdown-item" href="#dclases" data-ir="dclases">DC · Diagrama de clases</a></li>
-              <li><a class="dropdown-item" href="#dcomp" data-ir="dcomp">DComp · Diagrama de componentes</a></li>
-              <li><a class="dropdown-item" href="#dinter" data-ir="dinter">Dinter · Diagramas de interacción</a></li>
             </ul>
           </li>
           <li class="nav-item dropdown">
@@ -1659,13 +1657,710 @@
 
     <!-- III. ORIENTADO A OBJETOS -->
     <section id="p-dcu" class="panel d-none py-5">
-        <div class="container">
-          <div class="seccion-etiqueta text-tienda">Orientado a objetos</div>
-          <h2 class="seccion-titulo mb-4">Diagrama de casos de uso</h2>
-          <div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí el diagrama UML</div></div></div>
+      <!--- <div class="container">
+        <div class="seccion-etiqueta text-tienda">Orientado a objetos</div>
+        <h2 class="seccion-titulo mb-4">Diagrama de casos de uso</h2>
+        <div class="marcador">
+          <img src="imagenes/casos-de-uso.png" alt="Diagrama de casos de uso" class="img-fluid rounded w-100">
         </div>
+      </div>  -->
+
+
+    <!-- 2. Diagrama General de Casos de Uso -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h4 class="h6 fw-bold text-uppercase text-muted mb-0">
+                <i class="bi bi-diagram-3-fill me-2 text-tienda"></i>2. Diagrama general de casos de uso (UML)
+              </h4>
+              <button type="button" class="btn btn-sm btn-tienda" data-bs-toggle="modal" data-bs-target="#modalCasosUso">
+                <i class="bi bi-arrows-fullscreen me-1"></i>Ampliar diagrama
+              </button>
+            </div>
+            <figure class="card card-contexto p-3 text-center mb-5 shadow-sm">
+              <img src="imagenes/casos-de-uso.png"
+                   alt="Diagrama de Casos de Uso UML del Sistema de Facturación e Inventario de MiniMarket Eleven"
+                   class="img-fluid rounded border bg-white"
+                   style="max-height: 620px; object-fit: contain; cursor: zoom-in;"
+                   data-bs-toggle="modal"
+                   data-bs-target="#modalCasosUso">
+              <figcaption class="small text-muted mt-2">
+                Figura: Diagrama general de Casos de Uso elaborado en Draw.io (13 casos de uso, 4 actores, relaciones <code>&lt;&lt;include&gt;&gt;</code> y <code>&lt;&lt;extend&gt;&gt;</code>).
+              </figcaption>
+            </figure>
+
+            <!-- Modal para ampliar el diagrama en la defensa -->
+            <div class="modal fade" id="modalCasosUso" tabindex="-1" aria-labelledby="modalCasosUsoLabel" aria-hidden="true">
+              <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-tienda" id="modalCasosUsoLabel">Diagrama de Casos de Uso — MiniMarket Eleven</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                  </div>
+                  <div class="modal-body text-center bg-light">
+                    <img src="imagenes/casos-de-uso.png"
+                         alt="Diagrama de Casos de Uso ampliado"
+                         class="img-fluid rounded bg-white border">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Matriz Resumen -->
+            <h4 class="h6 fw-bold text-uppercase text-muted mb-3">
+              <i class="bi bi-table me-2 text-tienda"></i>3. Matriz resumen y trazabilidad con almacenes de datos
+            </h4>
+            <div class="table-responsive mb-5">
+              <table class="table table-sm table-bordered table-hover align-middle small">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 80px;">Código</th>
+                    <th>Caso de Uso</th>
+                    <th>Actores</th>
+                    <th>Relación UML</th>
+                    <th>Almacenes / Entidades</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="badge bg-tienda">CU-01</span></td><td>Autenticar usuario</td><td>Empleado / Cajero, Jefa / Administradora</td><td>Precondición general</td><td><code>D2</code>, <code>D1</code></td></tr>
+                  <tr><td><span class="badge bg-tienda">CU-02</span></td><td>Abrir turno de caja</td><td>Empleado / Cajero</td><td>Asociación</td><td><code>D5</code>, <code>D1</code>, <code>D2</code></td></tr>
+                  <tr><td><span class="badge bg-tienda">CU-03</span></td><td>Cerrar turno y realizar arqueo</td><td>Empleado / Cajero</td><td>Asociación</td><td><code>D5</code>, <code>D6</code></td></tr>
+                  <tr><td><span class="badge bg-tienda">CU-04</span></td><td>Registrar venta (facturada y menor)</td><td>Empleado / Cajero, Cliente</td><td>Caso base</td><td><code>D6</code>, <code>D7</code>, <code>D4</code>, <code>D3</code>, <code>D5</code></td></tr>
+                  <tr><td><span class="badge bg-tienda">CU-05</span></td><td>Procesar pago</td><td>Empleado / Cajero, Cliente</td><td><code>&lt;&lt;include&gt;&gt;</code> de CU-04</td><td><code>D6</code></td></tr>
+                  <tr><td><span class="badge bg-tienda">CU-06</span></td><td>Emitir factura electrónica</td><td>Empleado / Cajero, Cliente</td><td><code>&lt;&lt;extend&gt;&gt;</code> de CU-04</td><td><code>D6</code>, <code>D7</code></td></tr>
+                  <tr><td><span class="badge bg-tienda">CU-07</span></td><td>Consultar precio y stock</td><td>Empleado / Cajero</td><td>Asociación</td><td><code>D3</code>, <code>D4</code>, <code>D1</code></td></tr>
+                  <tr><td><span class="badge bg-tienda">CU-08</span></td><td>Gestionar catálogo de productos</td><td>Jefa / Administradora</td><td>Asociación</td><td><code>D3</code></td></tr>
+                  <tr><td><span class="badge bg-tienda">CU-09</span></td><td>Controlar inventario por sucursal</td><td>Jefa / Administradora</td><td>Asociación</td><td><code>D1</code>, <code>D4</code>, <code>D3</code></td></tr>
+                  <tr><td><span class="badge bg-tienda">CU-10</span></td><td>Gestionar proveedores</td><td>Jefa / Administradora</td><td>Asociación</td><td><code>D8</code></td></tr>
+                  <tr><td><span class="badge bg-tienda">CU-11</span></td><td>Registrar compra y reposición</td><td>Jefa / Administradora, Proveedor</td><td>Asociación</td><td><code>D9</code>, <code>D8</code>, <code>D4</code>, <code>D3</code></td></tr>
+                  <tr><td><span class="badge bg-tienda">CU-12</span></td><td>Registrar mermas y cambios por vencimiento</td><td>Jefa / Administradora, Proveedor</td><td>Asociación</td><td><code>D9</code>, <code>D8</code>, <code>D4</code>, <code>D3</code></td></tr>
+                  <tr><td><span class="badge bg-tienda">CU-13</span></td><td>Generar reportes gerenciales</td><td>Jefa / Administradora</td><td>Asociación</td><td><code>D1</code>, <code>D4</code>, <code>D5</code>, <code>D6</code>, <code>D7</code>, <code>D9</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 4. Tablas de Especificación de Casos de Uso -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h4 class="h6 fw-bold text-uppercase text-muted mb-0">
+                <i class="bi bi-card-checklist me-2 text-tienda"></i>4. Tablas de especificación de casos de uso (CU-01 a CU-13)
+              </h4>
+              <span class="small text-muted">Haz clic en cada caso de uso para desplegar su especificación completa</span>
+            </div>
+
+            <div class="accordion shadow-sm" id="accordionCasosUso">
+
+              <!-- CU-01 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#cu01" aria-expanded="true" aria-controls="cu01">
+                    <span class="badge bg-tienda me-2">CU-01</span>
+                    <strong>Autenticar usuario</strong>
+                  </button>
+                </h2>
+                <div id="cu01" class="accordion-collapse collapse show" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-01: Autenticar usuario</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primarios: Empleado / Cajero, Jefa / Administradora.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Permite el ingreso seguro al sistema mediante credenciales individuales, identificando el rol y la sucursal asignada del usuario.</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>El usuario debe estar registrado y activo en <code>D2: Usuario/Empleado</code>.</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>El usuario ingresa su nombre de usuario y contraseña en la pantalla de acceso.</li>
+                                <li>El sistema valida las credenciales contra <code>D2: Usuario/Empleado</code>.</li>
+                                <li>El sistema verifica el estado de la cuenta, obtiene el rol (Cajero o Administradora) y asocia la sucursal activa desde <code>D1: Sucursal</code>.</li>
+                                <li>El sistema habilita el menú correspondiente al rol y registra la hora de acceso.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Credenciales incorrectas):</strong> El sistema muestra un mensaje de error y solicita reintentar; tras 3 intentos fallidos bloquea temporalmente el acceso.</li>
+                                <li><strong>A2 (Cuenta inactiva):</strong> El sistema deniega el ingreso e indica contactar a la Jefa / Administradora.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Sesión iniciada con permisos y contexto de sucursal activos para trazar todas las operaciones del turno.</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D2: Usuario/Empleado</code>, <code>D1: Sucursal</code>. Cada empleado usa credenciales propias para deslindar responsabilidades en caja.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CU-02 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cu02" aria-expanded="false" aria-controls="cu02">
+                    <span class="badge bg-tienda me-2">CU-02</span>
+                    <strong>Abrir turno de caja</strong>
+                  </button>
+                </h2>
+                <div id="cu02" class="accordion-collapse collapse" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-02: Abrir turno de caja</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primario: Empleado / Cajero.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Registra el inicio oficial del turno de un cajero en una sucursal específica, consignando el monto inicial de efectivo para cambio.</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>El empleado está autenticado (<code>CU-01</code>) y no existe otro turno abierto en la misma terminal de caja.</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>El cajero selecciona la opción <em>Abrir turno de caja</em>.</li>
+                                <li>El sistema muestra la sucursal asignada (<code>D1</code>), el empleado responsable (<code>D2</code>) y la fecha/hora actual.</li>
+                                <li>El cajero ingresa el monto inicial en efectivo (fondo de caja) y confirma la apertura.</li>
+                                <li>El sistema crea un nuevo registro en <code>D5: Turno_Caja</code> con estado <em>Abierto</em> y habilita el módulo de ventas.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Turno previo abierto):</strong> El sistema advierte que el turno anterior no fue cerrado y solicita realizar el arqueo (<code>CU-03</code>) antes de abrir uno nuevo.</li>
+                                <li><strong>A2 (Monto inválido):</strong> Si el monto es negativo o vacío, el sistema solicita ingresar un valor numérico mayor o igual a Bs 0,00.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Turno activo registrado en <code>D5: Turno_Caja</code>; todas las ventas posteriores quedarán vinculadas a este turno.</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D5: Turno_Caja</code>, <code>D1: Sucursal</code>, <code>D2: Usuario/Empleado</code>. No se permite registrar ventas sin un turno abierto.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CU-03 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cu03" aria-expanded="false" aria-controls="cu03">
+                    <span class="badge bg-tienda me-2">CU-03</span>
+                    <strong>Cerrar turno y realizar arqueo</strong>
+                  </button>
+                </h2>
+                <div id="cu03" class="accordion-collapse collapse" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-03: Cerrar turno y realizar arqueo</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primario: Empleado / Cajero.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Finaliza el turno de trabajo del cajero, consolidando las ventas facturadas y menores realizadas durante su jornada y comparando el efectivo físico contra el esperado.</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>El cajero está autenticado (<code>CU-01</code>) y cuenta con un turno en estado <em>Abierto</em> en <code>D5: Turno_Caja</code>.</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>El cajero selecciona <em>Cerrar turno y realizar arqueo</em>.</li>
+                                <li>El sistema consulta <code>D6: Venta</code> y calcula automáticamente los totales del turno desglosados por método de pago (efectivo, QR y tarjeta) y tipo (facturada vs. menor).</li>
+                                <li>El cajero cuenta el dinero físico en gaveta e ingresa el monto contado en el sistema.</li>
+                                <li>El sistema calcula la diferencia entre el efectivo esperado (monto inicial + ventas en efectivo) y el efectivo declarado.</li>
+                                <li>El cajero confirma el cierre; el sistema actualiza <code>D5: Turno_Caja</code> a estado <em>Cerrado</em>, registra hora de cierre y emite el comprobante de arqueo.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Diferencia de caja):</strong> Si existe faltante o sobrante, el sistema exige ingresar una observación justificativa y marca una alerta visible para la Jefa / Administradora en <code>CU-13</code>.</li>
+                                <li><strong>A2 (Turno sin ventas):</strong> El sistema permite cerrar el turno registrando total de ventas en Bs 0,00 y verificando el monto inicial.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Turno cerrado e inmutable en <code>D5: Turno_Caja</code>, disponible en tiempo real para supervisión gerencial.</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D5: Turno_Caja</code>, <code>D6: Venta</code>. Resuelve la carencia de cierres parciales por cambio de turno.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CU-04 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cu04" aria-expanded="false" aria-controls="cu04">
+                    <span class="badge bg-tienda me-2">CU-04</span>
+                    <strong>Registrar venta (facturada y menor)</strong>
+                  </button>
+                </h2>
+                <div id="cu04" class="accordion-collapse collapse" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-04: Registrar venta (facturada y menor)</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primario: Empleado / Cajero. Secundario: Cliente.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Unifica en un solo flujo el registro de ventas con factura y ventas menores desde Bs 0,50 (como dulces o artículos sueltos), utilizando lector de código de barras y descontando stock únicamente en la sucursal actual.</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>Cajero autenticado (<code>CU-01</code>), turno abierto (<code>CU-02</code>) y productos registrados en <code>D3: Producto</code> con stock en <code>D4: Inventario_Sucursal</code>.</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>El cliente presenta los productos en caja y el cajero inicia una nueva venta.</li>
+                                <li>El cajero escanea el código de barras de cada artículo (o lo busca por nombre si es un producto suelto).</li>
+                                <li>El sistema recupera el precio oficial desde <code>D3: Producto</code>, verifica disponibilidad en <code>D4: Inventario_Sucursal</code> de la sucursal activa y agrega la línea al carrito con su subtotal.</li>
+                                <li>Finalizada la lectura, el sistema muestra el importe total (permitiendo montos desde Bs 0,50).</li>
+                                <li>El sistema invoca obligatoriamente a <strong><code>CU-05: Procesar pago</code></strong> (<code>&lt;&lt;include&gt;&gt;</code>).</li>
+                                <li>Si el cliente solicita factura, se ejecuta el punto de extensión <strong><code>CU-06: Emitir factura electrónica</code></strong> (<code>&lt;&lt;extend&gt;&gt;</code>); caso contrario se registra como <em>Venta menor / sin factura</em>.</li>
+                                <li>El sistema guarda la cabecera en <code>D6: Venta</code>, las líneas con precio histórico en <code>D7: Detalle_Venta</code>, descuenta las unidades únicamente en <code>D4: Inventario_Sucursal</code> de la sucursal actual y entrega el comprobante al cliente.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Stock insuficiente en la sucursal):</strong> El sistema bloquea la cantidad excedente, informa el stock real disponible en esa sucursal y evita saldos negativos.</li>
+                                <li><strong>A2 (Código de barras ilegible):</strong> El cajero busca el artículo por nombre o categoría en <code>D3: Producto</code> sin modificar manualmente el precio oficial.</li>
+                                <li><strong>A3 (Anulación antes de pagar):</strong> El cajero elimina uno o todos los ítems y cancela la operación sin afectar el inventario.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Venta registrada en <code>D6</code> y <code>D7</code>, vinculada al turno activo (<code>D5</code>), y stock descontado exclusivamente en la sucursal correspondiente (<code>D4</code>).</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D6: Venta</code>, <code>D7: Detalle_Venta</code>, <code>D4: Inventario_Sucursal</code>, <code>D3: Producto</code>, <code>D5: Turno_Caja</code>. Elimina el sistema paralelo y prohíbe alterar precios de otro producto para facturar.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CU-05 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cu05" aria-expanded="false" aria-controls="cu05">
+                    <span class="badge bg-tienda me-2">CU-05</span>
+                    <strong>Procesar pago</strong> <span class="badge bg-light text-dark border ms-2">&lt;&lt;include&gt;&gt; de CU-04</span>
+                  </button>
+                </h2>
+                <div id="cu05" class="accordion-collapse collapse" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-05: Procesar pago</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primario: Empleado / Cajero. Secundario: Cliente.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Gestiona el cobro del importe total de una venta a través de los medios aceptados en la tienda: efectivo, código QR o tarjeta.</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>Se encuentra en curso una venta válida con total mayor o igual a Bs 0,50 en <code>CU-04</code>.</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>El sistema muestra el total a pagar y las opciones de pago: <em>Efectivo</em>, <em>QR</em> o <em>Tarjeta</em>.</li>
+                                <li>El cliente indica el medio elegido y el cajero lo selecciona.</li>
+                                <li>Si es en efectivo, el cajero ingresa el monto recibido y el sistema calcula automáticamente el cambio a devolver.</li>
+                                <li>Si es por QR o tarjeta, el cliente efectúa la transacción y el cajero valida el comprobante de aprobación.</li>
+                                <li>El sistema marca el pago como confirmado y devuelve el control a <code>CU-04</code>.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Pago QR o tarjeta rechazado):</strong> El sistema notifica el fallo y permite al cliente elegir otro medio de pago o cancelar la venta.</li>
+                                <li><strong>A2 (Efectivo insuficiente):</strong> El sistema impide confirmar el pago hasta que el monto recibido cubra el total.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Método de pago y monto cobrado quedan listos para persistirse en <code>D6: Venta</code>.</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D6: Venta</code>. El método de pago registrado alimenta el desglose del arqueo por turno (<code>CU-03</code>).</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CU-06 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cu06" aria-expanded="false" aria-controls="cu06">
+                    <span class="badge bg-tienda me-2">CU-06</span>
+                    <strong>Emitir factura electrónica</strong> <span class="badge bg-light text-dark border ms-2">&lt;&lt;extend&gt;&gt; de CU-04</span>
+                  </button>
+                </h2>
+                <div id="cu06" class="accordion-collapse collapse" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-06: Emitir factura electrónica</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primario: Empleado / Cajero. Secundario: Cliente.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Genera e imprime la factura computarizada en línea con los datos tributarios del cliente y los productos reales adquiridos.</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>Pago confirmado en <code>CU-05</code> y solicitud expresa de factura por parte del cliente (o consolidación de ventas menores del día).</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>El cliente proporciona su número de CI/NIT y Razón Social / Apellido.</li>
+                                <li>El cajero ingresa los datos fiscales en la ventana de facturación.</li>
+                                <li>El sistema arma la factura con los datos de Casa Matriz (One Eleven, NIT 4262331017), número de factura, detalle exacto de <code>D7: Detalle_Venta</code> y total.</li>
+                                <li>El sistema registra el número y estado de factura en <code>D6: Venta</code> y envía la impresión térmica al comprobante del cliente.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Consolidación de ventas menores):</strong> Al finalizar la jornada, las ventas menores sin factura pueden consolidarse bajo la razón social <em>"Ventas Menores del Día" (NIT 99003)</em>.</li>
+                                <li><strong>A2 (Falla de impresora térmica):</strong> El sistema guarda la factura emitida y habilita la opción de reimpresión sin duplicar la venta ni el descuento de stock.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Factura emitida, asociada a <code>D6: Venta</code> y entregada al cliente con los nombres y precios reales de cada producto.</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D6: Venta</code>, <code>D7: Detalle_Venta</code>. Elimina la práctica de facturar productos faltantes usando el nombre de otro artículo.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CU-07 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cu07" aria-expanded="false" aria-controls="cu07">
+                    <span class="badge bg-tienda me-2">CU-07</span>
+                    <strong>Consultar precio y stock</strong>
+                  </button>
+                </h2>
+                <div id="cu07" class="accordion-collapse collapse" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-07: Consultar precio y stock</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primario: Empleado / Cajero.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Permite verificar rápidamente el precio oficial de un artículo y su disponibilidad real en la sucursal actual (y opcionalmente en otras sucursales).</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>El empleado está autenticado en el sistema (<code>CU-01</code>).</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>El cajero abre el buscador rápido y escanea el código de barras o escribe parte del nombre del producto.</li>
+                                <li>El sistema consulta <code>D3: Producto</code> y cruza la información con <code>D4: Inventario_Sucursal</code> y <code>D1: Sucursal</code>.</li>
+                                <li>El sistema muestra nombre, categoría, precio oficial, stock disponible en la sucursal actual y referencia de existencias en otras sucursales.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Producto no encontrado):</strong> El sistema informa que el código no existe en catálogo y permite enviar un aviso rápido a la Jefa / Administradora para su alta en <code>CU-08</code>.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Consulta mostrada en pantalla sin alterar registros del sistema.</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D3: Producto</code>, <code>D4: Inventario_Sucursal</code>, <code>D1: Sucursal</code>. Evita errores de cobro y confusiones de stock entre tiendas.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CU-08 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cu08" aria-expanded="false" aria-controls="cu08">
+                    <span class="badge bg-tienda me-2">CU-08</span>
+                    <strong>Gestionar catálogo de productos</strong>
+                  </button>
+                </h2>
+                <div id="cu08" class="accordion-collapse collapse" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-08: Gestionar catálogo de productos</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primario: Jefa / Administradora.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Permite registrar, actualizar y dar de baja lógica productos del catálogo central, incluyendo artículos pequeños (desde Bs 0,50), códigos de barras, precios oficiales y stock mínimo.</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>La Jefa / Administradora está autenticada (<code>CU-01</code>) con perfil administrativo.</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>La administradora ingresa al módulo <em>Catálogo de Productos</em> y selecciona registrar o editar un artículo.</li>
+                                <li>Ingresa o actualiza: código de barras (o código interno para productos sueltos), nombre, categoría, precio oficial, stock mínimo y control de fecha de vencimiento.</li>
+                                <li>El sistema valida que el código de barras sea único y que el precio oficial sea mayor a cero.</li>
+                                <li>El sistema guarda los cambios en <code>D3: Producto</code> y sincroniza el catálogo para las terminales de caja.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Código de barras duplicado):</strong> El sistema rechaza el registro e indica qué producto ya posee ese código.</li>
+                                <li><strong>A2 (Producto con historial de ventas):</strong> Al solicitar eliminar, el sistema aplica baja lógica (estado <em>Inactivo</em>) para preservar la integridad histórica de <code>D7: Detalle_Venta</code>.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Catálogo actualizado en <code>D3: Producto</code>; los cajeros solo pueden cobrar precios oficiales.</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D3: Producto</code>. Resuelve el problema de productos sin registro y la alteración manual de precios en caja.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CU-09 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cu09" aria-expanded="false" aria-controls="cu09">
+                    <span class="badge bg-tienda me-2">CU-09</span>
+                    <strong>Controlar inventario por sucursal</strong>
+                  </button>
+                </h2>
+                <div id="cu09" class="accordion-collapse collapse" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-09: Controlar inventario por sucursal</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primario: Jefa / Administradora.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Permite consultar existencias reales de forma independiente por cada tienda, monitorear alertas de stock mínimo o vencimiento próximo y registrar ajustes justificados o traspasos entre sucursales.</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>Administradora autenticada (<code>CU-01</code>) y sucursales creadas en <code>D1: Sucursal</code>.</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>La administradora selecciona una sucursal específica desde <code>D1: Sucursal</code>.</li>
+                                <li>El sistema carga el inventario exclusivo de esa sucursal desde <code>D4: Inventario_Sucursal</code> junto con las alertas de stock mínimo y proximidad de caducidad de <code>D3: Producto</code>.</li>
+                                <li>Si corresponde a un conteo físico o traspaso, la administradora selecciona el producto, ingresa la cantidad ajustada y el motivo obligatorio.</li>
+                                <li>El sistema actualiza <code>D4: Inventario_Sucursal</code> solo en la sucursal seleccionada (o en origen y destino si es traspaso) dejando registro del responsable y fecha.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Ajuste sin motivo):</strong> El sistema exige una justificación escrita para evitar bajas inexplicables de stock.</li>
+                                <li><strong>A2 (Traspaso con stock insuficiente):</strong> Si la sucursal origen no tiene unidades suficientes, el sistema impide el traspaso.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Existencias por sucursal actualizadas y trazables en <code>D4: Inventario_Sucursal</code>.</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D1: Sucursal</code>, <code>D4: Inventario_Sucursal</code>, <code>D3: Producto</code>. Separa definitivamente el stock mezclado entre sucursales.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CU-10 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cu10" aria-expanded="false" aria-controls="cu10">
+                    <span class="badge bg-tienda me-2">CU-10</span>
+                    <strong>Gestionar proveedores</strong>
+                  </button>
+                </h2>
+                <div id="cu10" class="accordion-collapse collapse" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-10: Gestionar proveedores</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primario: Jefa / Administradora.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Registra y mantiene los datos de contacto de los distribuidores y su política de reposición o cambio ante productos vencidos.</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>Administradora autenticada (<code>CU-01</code>).</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>La administradora accede al módulo <em>Proveedores</em> y elige crear o modificar un proveedor.</li>
+                                <li>Registra nombre/razón social, teléfono/WhatsApp, días de visita, línea de productos y marca explícitamente si acepta cambio por vencimiento (ej. <em>Sí</em> para Coca-Cola, Torito y Agua Cielo; <em>No</em> para otros).</li>
+                                <li>El sistema valida los datos obligatorios y almacena el registro en <code>D8: Proveedor</code>.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Proveedor duplicado):</strong> El sistema advierte si ya existe un proveedor con el mismo nombre o NIT/teléfono.</li>
+                                <li><strong>A2 (Desactivación):</strong> Se aplica baja lógica para no perder el historial de <code>D9: Compra/Reposición</code>.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Directorio de proveedores y políticas de devolución actualizados en <code>D8: Proveedor</code>.</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D8: Proveedor</code>. Centraliza contactos para pedidos preventivos y controla reglas de cambio por caducidad.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CU-11 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cu11" aria-expanded="false" aria-controls="cu11">
+                    <span class="badge bg-tienda me-2">CU-11</span>
+                    <strong>Registrar compra y reposición</strong>
+                  </button>
+                </h2>
+                <div id="cu11" class="accordion-collapse collapse" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-11: Registrar compra y reposición</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primario: Jefa / Administradora. Secundario: Proveedor.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Permite generar pedidos de reposición a partir de alertas de stock mínimo o visitas de distribuidores, y registrar el ingreso efectivo de mercadería en una sucursal específica.</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>Administradora autenticada (<code>CU-01</code>), proveedor activo en <code>D8</code>, productos en <code>D3</code> y sucursal destino en <code>D1</code>.</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>La administradora selecciona la sucursal destino (<code>D1</code>) y el proveedor (<code>D8</code>).</li>
+                                <li>Agrega los productos a reponer (pudiendo cargar sugeridos por stock mínimo desde <code>D4</code>) indicando cantidades, costo unitario y fecha de vencimiento del lote recibido.</li>
+                                <li>El proveedor entrega la mercadería en el local y la administradora verifica las cantidades recibidas.</li>
+                                <li>La administradora confirma el ingreso; el sistema registra la operación en <code>D9: Compra/Reposición</code>, actualiza la fecha de vencimiento en <code>D3</code> e incrementa el stock únicamente en <code>D4: Inventario_Sucursal</code> de la sucursal destino.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Entrega parcial):</strong> La administradora ajusta las cantidades efectivamente recibidas y deja la diferencia como pendiente o cancelada.</li>
+                                <li><strong>A2 (Mercadería dañada al llegar):</strong> Se excluyen las unidades defectuosas antes de confirmar el ingreso al inventario.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Compra registrada en <code>D9: Compra/Reposición</code> y existencias actualizadas en <code>D4: Inventario_Sucursal</code>.</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D9: Compra/Reposición</code>, <code>D8: Proveedor</code>, <code>D4: Inventario_Sucursal</code>, <code>D3: Producto</code>, <code>D1: Sucursal</code>. Supera la reposición puramente reactiva.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CU-12 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cu12" aria-expanded="false" aria-controls="cu12">
+                    <span class="badge bg-tienda me-2">CU-12</span>
+                    <strong>Registrar mermas y cambios por vencimiento</strong>
+                  </button>
+                </h2>
+                <div id="cu12" class="accordion-collapse collapse" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-12: Registrar mermas y cambios por vencimiento</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primario: Jefa / Administradora. Secundario: Proveedor.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Registra la salida de productos vencidos o dañados y gestiona el cambio directo con aquellos proveedores que tienen política de reposición por caducidad.</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>Administradora autenticada (<code>CU-01</code>) y detección de productos próximos a vencer, vencidos o dañados en una sucursal (<code>D4</code>).</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>La administradora selecciona la sucursal (<code>D1</code>), el producto afectado (<code>D3</code>), la cantidad y el motivo (vencimiento o daño).</li>
+                                <li>El sistema consulta en <code>D8: Proveedor</code> si el proveedor del producto acepta reposición por vencimiento.</li>
+                                <li>Si el proveedor acepta cambio (ej. Coca-Cola, Torito o Agua Cielo), la administradora registra la entrega de unidades vencidas y el ingreso de las nuevas unidades con su nueva fecha de vencimiento.</li>
+                                <li>Si el proveedor no acepta cambio, el sistema clasifica el registro como <em>Merma / Pérdida</em> y descuenta las unidades de <code>D4: Inventario_Sucursal</code>.</li>
+                                <li>El sistema guarda el movimiento detallado en <code>D9: Compra/Reposición</code> para control de pérdidas.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Proveedor rechaza el cambio en visita):</strong> La administradora cambia el tipo de movimiento de <em>Cambio pendiente</em> a <em>Merma definitiva</em>, descontando el stock en <code>D4</code>.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Merma o reposición por caducidad documentada en <code>D9: Compra/Reposición</code> e inventario físico sincronizado en <code>D4</code>.</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D9: Compra/Reposición</code>, <code>D8: Proveedor</code>, <code>D4: Inventario_Sucursal</code>, <code>D3: Producto</code>. Da visibilidad a las pérdidas por vencimiento.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CU-13 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cu13" aria-expanded="false" aria-controls="cu13">
+                    <span class="badge bg-tienda me-2">CU-13</span>
+                    <strong>Generar reportes gerenciales</strong>
+                  </button>
+                </h2>
+                <div id="cu13" class="accordion-collapse collapse" data-bs-parent="#accordionCasosUso">
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered mb-0 small">
+                        <tbody>
+                          <tr><th class="table-light w-25">ID y Nombre</th><td><strong>CU-13: Generar reportes gerenciales</strong></td></tr>
+                          <tr><th class="table-light">Actores</th><td>Primario: Jefa / Administradora.</td></tr>
+                          <tr><th class="table-light">Descripción</th><td>Genera informes consolidados y filtrables por sucursal y fecha sobre productos más vendidos, ventas totales, arqueos de caja por turno, stock crítico y mermas.</td></tr>
+                          <tr><th class="table-light">Precondiciones</th><td>Administradora autenticada (<code>CU-01</code>) y existencia de movimientos históricos en el sistema.</td></tr>
+                          <tr>
+                            <th class="table-light">Flujo Principal</th>
+                            <td>
+                              <ol class="mb-0 ps-3">
+                                <li>La administradora accede al módulo <em>Reportes</em> y elige el tipo de informe: <em>Productos más vendidos</em>, <em>Ventas por sucursal/método de pago</em>, <em>Arqueos y diferencias por turno</em>, o <em>Stock mínimo y mermas</em>.</li>
+                                <li>Define filtros de rango de fechas y sucursal específica (o todas las sucursales).</li>
+                                <li>El sistema consulta los almacenes correspondientes (<code>D4</code>, <code>D5</code>, <code>D6</code>, <code>D7</code>, <code>D9</code>) y procesa los indicadores solicitados.</li>
+                                <li>El sistema despliega las tablas y totales en pantalla con opción de exportación/impresión para toma de decisiones.</li>
+                              </ol>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th class="table-light">Flujos Alternativos</th>
+                            <td>
+                              <ul class="mb-0 ps-3">
+                                <li><strong>A1 (Sin resultados para el filtro):</strong> El sistema notifica que no existen registros en el período o sucursal seleccionados y sugiere ampliar el rango.</li>
+                              </ul>
+                            </td>
+                          </tr>
+                          <tr><th class="table-light">Postcondiciones</th><td>Información gerencial confiable generada para planificar compras y auditar turnos.</td></tr>
+                          <tr><th class="table-light">Almacenes / Reglas</th><td><code>D1</code>, <code>D4</code>, <code>D5</code>, <code>D6</code>, <code>D7</code>, <code>D9</code>. Responde directamente a la necesidad de conocer los productos más vendidos y supervisar arqueos por turno.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="tab-pane fade" id="o2" role="tabpanel"><h3 class="h5 fw-bold">Diagrama de clases</h3><p>Clases, atributos, métodos y relaciones.</p><div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí el diagrama UML</div></div></div></div>
+          <div class="tab-pane fade" id="o3" role="tabpanel"><h3 class="h5 fw-bold">Diagramas de secuencia</h3><p>Interacción entre objetos para los casos de uso principales.</p><div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí el diagrama UML</div></div></div></div>
+          <div class="tab-pane fade" id="o4" role="tabpanel"><h3 class="h5 fw-bold">Diagramas de actividades</h3><p>Flujo de trabajo de los procesos clave.</p><div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí el diagrama UML</div></div></div></div>
+          <div class="tab-pane fade" id="o5" role="tabpanel"><h3 class="h5 fw-bold">Diagramas de estados</h3><p>Ciclo de vida de los objetos más importantes.</p><div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí el diagrama UML</div></div></div></div>
+          <div class="tab-pane fade" id="o6" role="tabpanel"><h3 class="h5 fw-bold">Diagramas de componentes y de despliegue</h3><p>Arquitectura física y lógica del sistema.</p><div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí el diagrama UML</div></div></div></div>
+        </div>
+      </div>
+    </section>
       </section>
 
+    <!-- --------------------------------------------- -->
+    <!-- Diagramas de clase-->
       <section id="p-dclases" class="panel d-none py-5">
   <div class="container">
     <div class="seccion-etiqueta text-tienda">Orientado a objetos</div>
