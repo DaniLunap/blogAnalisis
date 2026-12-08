@@ -3,33 +3,155 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eleven | Proyecto de Análisis y Diseño de Sistemas</title>
+  <title>MiniMarket Eleven | Proyecto de Análisis y Diseño de Sistemas</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
   <style>
     :root {
-      --tienda-primario: #0f766e;
-      --tienda-primario-oscuro: #115e59;
-      --tienda-acento: #f59e0b;
-      --tienda-fondo-suave: #f3f7f6;
-      --eleven-rojo: #d62828;
-      --eleven-verde: #007f5f;
+      /* Paleta oficial extraída del logo de MiniMarket Eleven */
+      --tienda-primario: #236552;
+      --tienda-primario-oscuro: #164437;
+      --tienda-primario-profundo: #0d2b22;
+      --tienda-acento: #f56f0d;
+      --tienda-acento-oscuro: #d95d05;
+      --tienda-fondo-suave: #f2f7f5;
+      --eleven-naranja: #f56f0d;
+      --eleven-verde: #236552;
+      --eleven-rojo: #b90111;
+      --eleven-rojo-oscuro: #8f010d;
+      --borde-suave: #dce7e2;
     }
-    body { background: #fff; }
-    .btn-tienda { background: var(--tienda-primario); border-color: var(--tienda-primario); color: #fff; }
-    .btn-tienda:hover { background: var(--tienda-primario-oscuro); border-color: var(--tienda-primario-oscuro); color: #fff; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #f8fbfa;
+      color: #1f2937;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Franja tricolor oficial MiniMarket Eleven */
+    .franja-eleven {
+      height: 5px;
+      background: linear-gradient(
+        90deg,
+        var(--eleven-naranja) 0%,
+        var(--eleven-naranja) 33.33%,
+        var(--eleven-verde) 33.33%,
+        var(--eleven-verde) 66.66%,
+        var(--eleven-rojo) 66.66%,
+        var(--eleven-rojo) 100%
+      );
+    }
+
+    /* Botones y utilidades de marca */
+    .btn-tienda {
+      background: var(--tienda-primario);
+      border-color: var(--tienda-primario);
+      color: #fff;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn-tienda:hover, .btn-tienda:focus {
+      background: var(--tienda-primario-oscuro);
+      border-color: var(--tienda-primario-oscuro);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(35, 101, 82, 0.24);
+    }
+    .btn-naranja {
+      background: var(--eleven-naranja);
+      border-color: var(--eleven-naranja);
+      color: #fff;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .btn-naranja:hover, .btn-naranja:focus {
+      background: var(--tienda-acento-oscuro);
+      border-color: var(--tienda-acento-oscuro);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(245, 111, 13, 0.32);
+    }
     .text-tienda { color: var(--tienda-primario) !important; }
+    .text-naranja { color: var(--eleven-naranja) !important; }
+    .text-rojo-eleven { color: var(--eleven-rojo) !important; }
     .bg-tienda { background: var(--tienda-primario) !important; }
     .bg-suave { background: var(--tienda-fondo-suave); }
 
     /* Barra superior */
-    .navbar .nav-link { font-weight: 500; }
-    .navbar .nav-link.activo, .navbar .dropdown-item.activo { color: var(--tienda-primario); }
-    .navbar .nav-link.activo { box-shadow: inset 0 -3px 0 var(--tienda-primario); }
-    .navbar .dropdown-item.activo { background: var(--tienda-fondo-suave); font-weight: 600; }
-    .dropdown-menu { max-height: 70vh; overflow-y: auto; }
+    .navbar-eleven {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(13, 43, 34, 0.06);
+      border-bottom: 1px solid var(--borde-suave);
+    }
+    .navbar .navbar-brand {
+      letter-spacing: -0.02em;
+    }
+    .navbar .logo-nav {
+      height: 46px;
+      width: 46px;
+      object-fit: cover;
+      border: 2px solid var(--borde-suave);
+      border-radius: 0.6rem;
+      padding: 2px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .navbar .nav-link {
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: #334155;
+      padding: 0.6rem 0.85rem;
+      transition: color 0.18s ease;
+    }
+    .navbar .nav-link:hover { color: var(--tienda-primario); }
+    .navbar .nav-link.activo {
+      color: var(--tienda-primario);
+      box-shadow: inset 0 -3px 0 var(--eleven-naranja);
+    }
+    .navbar .dropdown-menu {
+      border: 1px solid var(--borde-suave);
+      border-radius: 0.85rem;
+      padding: 0.45rem;
+      box-shadow: 0 14px 32px rgba(13, 43, 34, 0.12);
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+    .navbar .dropdown-item {
+      border-radius: 0.55rem;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #334155;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .navbar .dropdown-item:hover {
+      background: var(--tienda-fondo-suave);
+      color: var(--tienda-primario);
+    }
+    .navbar .dropdown-item.activo {
+      background: #e6f2ed;
+      color: var(--tienda-primario-oscuro);
+      font-weight: 700;
+    }
+    .badge-materia {
+      background: var(--tienda-fondo-suave);
+      color: var(--tienda-primario-oscuro);
+      border: 1px solid var(--borde-suave);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-weight: 600;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     @media (min-width: 1200px) {
       .navbar .dropdown:hover > .dropdown-menu {
         display: block;
@@ -37,42 +159,202 @@
       }
     }
 
-    /* Menú en cascada (esquema) */
-    .menu-esquema { overflow: visible; max-height: none; }
+    .navbar .nav-link:focus { outline: none; box-shadow: none; }
+    .navbar .nav-link.activo:focus { box-shadow: inset 0 -3px 0 var(--eleven-naranja); }
+    .navbar .nav-link:focus-visible { outline: 2px solid var(--eleven-naranja); outline-offset: 2px; border-radius: 0.4rem; }
+
+    /* Menú en cascada (esquema) - mayor especificidad para evitar scrollbars y recortes */
+    .navbar .dropdown-menu.menu-esquema {
+      overflow: visible !important;
+      max-height: none !important;
+      min-width: 11.5rem;
+    }
     .dropdown-submenu { position: relative; }
     .dropdown-submenu > .dropdown-toggle::after {
       float: right; margin-top: .55em;
       border-top: .3em solid transparent; border-bottom: .3em solid transparent;
       border-left: .3em solid; border-right: 0;
     }
-
     @media (min-width: 1200px) {
       .dropdown-submenu > .dropdown-menu {
-        top: 0; left: 100%; margin-top: -1px; display: none;
+        top: -6px; left: calc(100% - 2px); margin-top: 0; display: none;
       }
       .dropdown-submenu:hover > .dropdown-menu { display: block; }
     }
-
-    /* En celular los niveles quedan indentados y siempre visibles */
     @media (max-width: 1199.98px) {
       .dropdown-submenu > .dropdown-menu {
-        display: block; position: static; border: 0; padding-left: 1rem;
+        display: block; position: static; border: 0; padding-left: 1rem; box-shadow: none;
       }
       .dropdown-submenu > .dropdown-toggle::after { display: none; }
     }
+
+    /* Animación suave al cambiar de sección */
+    .panel {
+      animation: panelFadeIn 0.25s ease-out;
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* Portada */
-    .portada { background: linear-gradient(120deg, var(--tienda-primario) 0%, #134e4a 100%); color: #fff; min-height: 70vh; display: grid; align-items: center; }
-    .portada h1 { font-size: clamp(4rem, 14vw, 9rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
-    .portada .linea { width: 96px; height: 6px; background: var(--tienda-acento); border-radius: 3px; }
+    .portada {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(245, 111, 13, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 12% 88%, rgba(185, 1, 17, 0.22) 0%, transparent 42%),
+        linear-gradient(135deg, var(--tienda-primario-profundo) 0%, var(--tienda-primario) 58%, #1a5443 100%);
+      color: #fff;
+      min-height: 78vh;
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .portada h1 {
+      font-size: clamp(3.2rem, 10vw, 6.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 0.98;
+    }
+    .portada .linea {
+      width: 132px;
+      height: 6px;
+      background: linear-gradient(90deg, var(--eleven-naranja) 0 42%, #ffffff 42% 58%, var(--eleven-rojo) 58% 100%);
+      border-radius: 999px;
+    }
+    .portada-meta {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .portada-etiqueta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(245, 111, 13, 0.18);
+      border: 1px solid rgba(245, 111, 13, 0.45);
+      color: #ffd5b5;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
 
     /* Secciones */
-    .seccion-titulo { font-weight: 800; letter-spacing: -.02em; }
-    .seccion-etiqueta { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 700; }
-    .pista { background: var(--tienda-fondo-suave); border-left: 4px solid var(--tienda-primario); }
+    .seccion-titulo {
+      font-weight: 800;
+      letter-spacing: -.025em;
+      color: var(--tienda-primario-profundo);
+    }
+    .seccion-etiqueta {
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-size: .78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.35rem;
+    }
+    .seccion-etiqueta::before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--eleven-naranja);
+    }
+    .pista {
+      background: var(--tienda-fondo-suave);
+      border-left: 4px solid var(--eleven-naranja);
+    }
+    .indice {
+      border-radius: 0.9rem;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(13, 43, 34, 0.05);
+    }
+    .indice .list-group-item {
+      border-color: var(--borde-suave);
+      cursor: pointer;
+      padding: 0.8rem 1.15rem;
+      transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+    }
+    .indice .list-group-item:hover {
+      background: #edf5f1;
+      color: var(--tienda-primario-oscuro);
+    }
     .indice a { text-decoration: none; color: inherit; }
-    .indice a:hover { color: var(--tienda-primario); }
-    .indice .list-group-item { cursor: pointer; }
-    
+
+    /* Cards generales */
+    .card {
+      border: 1px solid var(--borde-suave);
+      border-radius: 0.95rem;
+      box-shadow: 0 4px 16px rgba(13, 43, 34, 0.04);
+    }
+    .card-header {
+      border-bottom: 1px solid var(--borde-suave);
+      border-top-left-radius: 0.95rem !important;
+      border-top-right-radius: 0.95rem !important;
+    }
+
+    /* Pestañas personalizadas (DFD y Método) */
+    .nav-pills .nav-link {
+      color: var(--tienda-primario-oscuro);
+      background: #edf4f1;
+      font-weight: 600;
+      border-radius: 0.65rem;
+      margin-right: 0.4rem;
+      transition: all 0.2s ease;
+    }
+    .nav-pills .nav-link:hover {
+      background: #dcebe5;
+    }
+    .nav-pills .nav-link.active {
+      background: var(--tienda-primario);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(35, 101, 82, 0.28);
+    }
+    #p-metodo .nav-tabs {
+      border-bottom: 1px solid var(--borde-suave);
+      padding-bottom: 0.75rem;
+    }
+    #p-metodo .btn-outline-primary {
+      color: var(--tienda-primario-oscuro);
+      border-color: var(--borde-suave);
+      background: #fff;
+      font-weight: 600;
+      border-radius: 0.6rem;
+    }
+    #p-metodo .btn-outline-primary:hover {
+      background: var(--tienda-fondo-suave);
+      border-color: var(--tienda-primario);
+      color: var(--tienda-primario);
+    }
+    #p-metodo .btn-outline-primary.active {
+      background: var(--tienda-primario);
+      border-color: var(--tienda-primario);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(35, 101, 82, 0.22);
+    }
+
+    /* Acordeón de Casos de Uso */
+    .accordion-item {
+      border-color: var(--borde-suave);
+    }
+    .accordion-button:not(.collapsed) {
+      background: var(--tienda-fondo-suave);
+      color: var(--tienda-primario-profundo);
+      box-shadow: inset 0 -1px 0 var(--borde-suave);
+    }
+    .accordion-button:focus {
+      border-color: var(--tienda-primario);
+      box-shadow: 0 0 0 0.2rem rgba(35, 101, 82, 0.18);
+    }
+
     /* Árbol de problemas */
     .arbol { display: grid; gap: .75rem; }
     .arbol .fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
@@ -87,62 +369,68 @@
     .cronograma {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
-
-    .actividad {
-      width: 100%;
-    }
-
-    .actividad span {
-      font-weight: 500;
-      font-size: 14px;
-    }
-
-    .actividad small {
-      color: #777;
-    }
-
+    .actividad { width: 100%; }
+    .actividad span { font-weight: 600; font-size: 0.93rem; color: #1f2937; }
+    .actividad small { color: #64748b; font-weight: 500; }
     .barra-fondo {
       width: 100%;
       height: 16px;
-      background: #ececf3;
-      border-radius: 8px;
+      background: #e6efeb;
+      border-radius: 999px;
       margin-top: 8px;
       position: relative;
       overflow: hidden;
     }
-
     .barra-actividad {
       position: absolute;
       left: var(--inicio);
       width: var(--duracion);
       height: 100%;
-      background: var(--tienda, #6960d7);
-      border-radius: 8px;
-      transition: opacity 0.3s ease;
+      background: linear-gradient(90deg, var(--tienda-primario), #2f856c);
+      border-radius: 999px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
-
-    .barra-actividad:hover {
-      opacity: 0.75;
-    }
-
+    .barra-actividad:hover { opacity: 0.85; }
     .barra-actividad.hito {
-      background: var(--tienda-acento, #e9a23b);
+      background: linear-gradient(90deg, var(--eleven-naranja), var(--eleven-rojo));
     }
 
-    .marcador { border: 2px dashed #b8c4c2; border-radius: .75rem; min-height: 220px; display: grid; place-items: center; text-align: center; color: #6c757d; padding: 1rem; }
+    .marcador {
+      border: 2px dashed #bdd1c8;
+      background: #ffffff;
+      border-radius: .85rem;
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #6c757d;
+      padding: 1rem;
+    }
 
-    /* Estilos exclusivos para Introducción y Antecedentes (Persona 2) */
+    /* Estilos exclusivos para Introducción y Antecedentes */
     .logo-eleven-box {
-      background: linear-gradient(180deg, var(--eleven-rojo) 0%, var(--eleven-rojo) 28%, #ffffff 28%, #ffffff 33%, var(--eleven-verde) 33%, var(--eleven-verde) 67%, #ffffff 67%, #ffffff 72%, var(--eleven-rojo) 72%, var(--eleven-rojo) 100%);
+      background: linear-gradient(
+        180deg,
+        var(--eleven-naranja) 0%,
+        var(--eleven-naranja) 28%,
+        #ffffff 28%,
+        #ffffff 33%,
+        var(--eleven-verde) 33%,
+        var(--eleven-verde) 67%,
+        #ffffff 67%,
+        #ffffff 72%,
+        var(--eleven-rojo) 72%,
+        var(--eleven-rojo) 100%
+      );
       border-radius: 1rem;
       padding: 1.5rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-      min-height: 190px;
+      box-shadow: 0 10px 24px rgba(13, 43, 34, 0.14);
+      min-height: 195px;
     }
     .logo-eleven-inner {
       background: #ffffff;
@@ -150,7 +438,7 @@
       border-radius: 0.75rem;
       padding: 0.5rem 1.25rem;
       text-align: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     }
     .logo-eleven-num {
       font-size: 3.5rem;
@@ -169,41 +457,134 @@
       display: inline-block;
     }
     .card-contexto {
-      border: 1px solid #e2e8f0;
-      border-radius: 0.85rem;
+      border: 1px solid var(--borde-suave);
+      border-radius: 0.95rem;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .card-contexto:hover {
       transform: translateY(-3px);
-      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.08);
+      box-shadow: 0 12px 24px rgba(35, 101, 82, 0.09);
     }
     .galeria-img {
       width: 100%;
       height: 210px;
       object-fit: cover;
       border-radius: 0.75rem;
-      border: 1px solid #dee2e6;
+      border: 1px solid var(--borde-suave);
       background-color: var(--tienda-fondo-suave);
     }
     .badge-categoria {
-      background-color: var(--tienda-fondo-suave);
+      background-color: #ffffff;
       color: var(--tienda-primario-oscuro);
-      border: 1px solid #cbd5e1;
+      border: 1px solid #c6dad1;
       font-weight: 600;
       padding: 0.45em 0.85em;
+    }
+
+    /* Tarjeta de video */
+    .video-card {
+      background: #fff;
+      border: 1px solid var(--borde-suave);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: 0 10px 28px rgba(13, 43, 34, 0.07);
+    }
+    .yt-local-preview {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #0d2b22;
+      text-decoration: none;
+      overflow: hidden;
+    }
+    .yt-local-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.82;
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+    .yt-local-preview:hover img {
+      transform: scale(1.03);
+      opacity: 0.94;
+    }
+    .yt-local-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      background: radial-gradient(circle, rgba(13, 43, 34, 0.25) 0%, rgba(13, 43, 34, 0.72) 100%);
+      color: #fff;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .yt-play-btn {
+      width: 78px;
+      height: 54px;
+      border-radius: 14px;
+      background: #ff0000;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .yt-local-preview:hover .yt-play-btn {
+      transform: scale(1.08);
+      background: #d90000;
+    }
+    .yt-local-badge {
+      background: rgba(13, 43, 34, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 0.35rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer-eleven {
+      background: var(--tienda-primario-profundo);
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Descripción emergente al pasar el cursor (mini contexto) */
+    .tooltip-diagrama {
+      --bs-tooltip-bg: var(--tienda-primario-profundo);
+      --bs-tooltip-color: #ffffff;
+      --bs-tooltip-max-width: 295px;
+      --bs-tooltip-opacity: 0.98;
+      z-index: 2050;
+    }
+    .tooltip-diagrama .tooltip-inner {
+      text-align: left;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.81rem;
+      line-height: 1.45;
+      border-left: 4px solid var(--eleven-naranja);
+      border-radius: 0.55rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
   </style>
 </head>
 <body>
+  <!-- Franja superior con los colores oficiales de MiniMarket Eleven -->
+  <div class="franja-eleven"></div>
 
   <!-- Barra superior -->
-  <nav class="navbar navbar-expand-xl bg-white border-bottom sticky-top">
+  <nav class="navbar navbar-expand-xl navbar-eleven sticky-top">
     <div class="container">
       <a class="navbar-brand fw-bold text-tienda fs-4 d-flex align-items-center" href="#portada" data-ir="portada">
-          <img src="imagenes/logoOficial.jpg" alt="Logo Eleven" class="me-2 border border-dark rounded p-1" style="height: 50px; width: 50px;">
-          Eleven
+          <img src="imagenes/logoOficial.jpg" alt="Logo Eleven" class="me-2 logo-nav">
+          <span><span class="text-rojo-eleven">1</span> Eleven</span>
       </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
         <span class="navbar-toggler-icon"></span>
       </button>
 
@@ -212,66 +593,69 @@
           <li class="nav-item"><a class="nav-link" href="#portada" data-ir="portada">Portada</a></li>
 
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="grupo-I">Marco teorico</a>
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="grupo-I">Marco teórico</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#contenido" data-ir="contenido">Tabla de contenido</a></li>
-              <li><a class="dropdown-item" href="#introduccion" data-ir="introduccion">Introducción</a></li>
-              <li><a class="dropdown-item" href="#antecedentes" data-ir="antecedentes">Antecedentes</a></li>
-              <li><a class="dropdown-item" href="#planteamiento" data-ir="planteamiento">Planteamiento del problema</a></li>
-              <li><a class="dropdown-item" href="#arbol" data-ir="arbol">Árbol de problemas</a></li>
-              <li><a class="dropdown-item" href="#formulacion" data-ir="formulacion">Formulación del problema</a></li>
-              <li><a class="dropdown-item" href="#objetivos" data-ir="objetivos">Propósito del estudio (objetivos)</a></li>
-              <li><a class="dropdown-item" href="#metodo" data-ir="metodo">Método, medios e instrumentos</a></li>
-              <li><a class="dropdown-item" href="#planificacion" data-ir="planificacion">Planificación de actividades</a></li>
+              <li><a class="dropdown-item" href="#contenido" data-ir="contenido" data-desc="Índice interactivo con acceso directo a las tres partes del proyecto: marco teórico, análisis estructurado y UML.">Tabla de contenido</a></li>
+              <li><a class="dropdown-item" href="#introduccion" data-ir="introduccion" data-desc="Presentación de MiniMarket One Eleven, sus limitaciones con Odoo POS y las tres etapas metodológicas del estudio.">Introducción</a></li>
+              <li><a class="dropdown-item" href="#antecedentes" data-ir="antecedentes" data-desc="Trayectoria de 6 años en Av. Arce, misión, visión, galería del local, uso de Odoo POS y 5 hallazgos de la entrevista.">Antecedentes</a></li>
+              <li><a class="dropdown-item" href="#planteamiento" data-ir="planteamiento" data-desc="Fallas actuales: inventario compartido entre sucursales, productos sin registro, sistema paralelo y cierres sin turno.">Planteamiento del problema</a></li>
+              <li><a class="dropdown-item" href="#arbol" data-ir="arbol" data-desc="Diagrama visual de causas, problema central y efectos en la gestión de ventas, facturación e inventario.">Árbol de problemas</a></li>
+              <li><a class="dropdown-item" href="#formulacion" data-ir="formulacion" data-desc="Pregunta central y 4 preguntas secundarias sobre catálogo, inventario por sucursal, control por turno y reposición.">Formulación del problema</a></li>
+              <li><a class="dropdown-item" href="#objetivos" data-ir="objetivos" data-desc="Objetivo general y 3 objetivos específicos para modelar el sistema con enfoque estructurado y orientado a objetos.">Propósito del estudio (objetivos)</a></li>
+              <li><a class="dropdown-item" href="#metodo" data-ir="metodo" data-desc="Investigación descriptiva de campo, instrumentos (entrevista, observación, Draw.io), evidencias, justificación y alcances.">Método, medios e instrumentos</a></li>
+              <li><a class="dropdown-item" href="#planificacion" data-ir="planificacion" data-desc="Cronograma tipo Gantt de octubre a diciembre de 2026 con hitos hasta la entrega final del 8 de diciembre.">Planificación de actividades</a></li>
             </ul>
           </li>
+
           <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="grupo-II">Análisis estructurado</a>
-          <ul class="dropdown-menu menu-esquema">
-            <li class="dropdown-submenu">
-              <a class="dropdown-item dropdown-toggle" href="#">ME</a>
-              <ul class="dropdown-menu menu-esquema">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="grupo-II">Análisis estructurado</a>
+            <ul class="dropdown-menu menu-esquema">
+              <li class="dropdown-submenu">
+                <a class="dropdown-item dropdown-toggle" href="#">ME</a>
+                <ul class="dropdown-menu menu-esquema">
 
-                <li class="dropdown-submenu">
-                  <a class="dropdown-item dropdown-toggle" href="#">MA</a>
-                  <ul class="dropdown-menu menu-esquema">
-                    <li><a class="dropdown-item" href="#dd" data-ir="dd">RE · Requerimientos</a></li>
-                    <li><a class="dropdown-item" href="#dg" data-ir="dg">DG · Diagrama de contexto</a></li>
-                  </ul>
-                </li>
+                  <li class="dropdown-submenu">
+                    <a class="dropdown-item dropdown-toggle" href="#">MA</a>
+                    <ul class="dropdown-menu menu-esquema">
+                      <li><a class="dropdown-item" href="#dd" data-ir="dd" data-desc="4 requerimientos funcionales (ventas, caja, inventario y compras) y 3 no funcionales de integridad, roles y validación.">RE · Requerimientos</a></li>
+                      <li><a class="dropdown-item" href="#dg" data-ir="dg" data-desc="Interacción del Sistema de Facturación MiniMarket con sus 4 entidades externas: Cliente, Empleado, Jefa y Proveedor.">DG · Diagrama de contexto</a></li>
+                    </ul>
+                  </li>
 
-                <li class="dropdown-submenu">
-                  <a class="dropdown-item dropdown-toggle" href="#">MC</a>
-                  <ul class="dropdown-menu menu-esquema">
-                    <li><a class="dropdown-item" href="#diccionario" data-ir="diccionario">DIC · Diccionario de datos</a></li>
-                    <li><a class="dropdown-item" href="#dfd" data-ir="dfd">DFD · Diagramas de flujo de datos</a></li>
-                    <li><a class="dropdown-item" href="#especificacion" data-ir="especificacion">EP · Especificación de procesos</a></li>
-                    <li><a class="dropdown-item" href="#der" data-ir="der">DER · Diagrama entidad-relación</a></li>
-                    <li><a class="dropdown-item" href="#relacional" data-ir="relacional">MR · Modelo relacional</a></li>
-                  </ul>
-                </li>
+                  <li class="dropdown-submenu">
+                    <a class="dropdown-item dropdown-toggle" href="#">MC</a>
+                    <ul class="dropdown-menu menu-esquema">
+                      <li><a class="dropdown-item" href="#diccionario" data-ir="diccionario" data-desc="Estructura de las 10 tablas del sistema (Sucursal, Producto, Venta, Turno_Caja, Compra y detalles) con PK, FK y tipos.">DIC · Diccionario de datos</a></li>
+                      <li><a class="dropdown-item" href="#dfd" data-ir="dfd" data-desc="Flujos de datos en 3 niveles: contexto general, 5 procesos principales con almacenes D1–D9 y sus subprocesos internos.">DFD · Diagramas de flujo de datos</a></li>
+                      <li><a class="dropdown-item" href="#especificacion" data-ir="especificacion" data-desc="Fichas desplegables de Niveles 1, 2 y 3 con descripción, entradas, salidas y almacenes de cada proceso y subproceso.">EP · Especificación de procesos</a></li>
+                      <li><a class="dropdown-item" href="#der" data-ir="der" data-desc="7 entidades principales (Sucursal, Producto, Venta, Turno_Caja, Proveedor, Compra y Empleado) y sus relaciones 1:N y N:M.">DER · Diagrama entidad-relación</a></li>
+                      <li><a class="dropdown-item" href="#relacional" data-ir="relacional" data-desc="Esquema de 10 tablas normalizadas con claves primarias (PK) y foráneas (FK) para ventas, turnos, inventario y compras.">MR · Modelo relacional</a></li>
+                    </ul>
+                  </li>
 
-              </ul>
-            </li>
-          </ul>
-        </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="grupo-OO">Análisis orientado a objetos</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#dcu" data-ir="dcu">DCU · Diagrama de casos de uso</a></li>
-              <li><a class="dropdown-item" href="#dclases" data-ir="dclases">DC · Diagrama de clases</a></li>
+              <li><a class="dropdown-item" href="#dcu" data-ir="dcu" data-desc="4 actores y 13 casos de uso (CU-01 a CU-13) con relaciones include y extend, matriz de trazabilidad y especificaciones.">DCU · Diagrama de casos de uso</a></li>
+              <li><a class="dropdown-item" href="#dclases" data-ir="dclases" data-desc="10 clases UML (Usuario_Empleado, Sucursal, Producto, Venta, Turno_Caja, Proveedor y compras) con atributos, métodos y relaciones.">DC · Diagrama de clases</a></li>
             </ul>
           </li>
+
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="grupo-Video">Video</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#video-dcu" data-ir="video-dcu">DCU · Casos de uso</a></li>
-              <li><a class="dropdown-item" href="#video-dc" data-ir="video-dc">DC · Diagrama de clases</a></li>
+              <li><a class="dropdown-item" href="#video-dcu" data-ir="video-dcu" data-desc="Video tutorial en Draw.io del DFD de MiniMarket Eleven: diagrama de contexto, 5 procesos de nivel 1 y subprocesos.">DFD · Diagrama de flujo de datos</a></li>
+              <li><a class="dropdown-item" href="#video-dc" data-ir="video-dc" data-desc="Video tutorial en Draw.io del diagrama de clases UML: 10 clases, atributos, métodos, relaciones y multiplicidades.">DC · Diagrama de clases</a></li>
             </ul>
           </li>
           <li class="nav-item"><a class="nav-link" href="#contacto" data-ir="contacto">Contacto</a></li>
         </ul>
-        <span class="navbar-text small">Análisis y Diseño de Sistemas</span>
+        <span class="badge-materia d-none d-xl-inline-block">Análisis y Diseño de Sistemas</span>
       </div>
     </div>
   </nav>
@@ -282,28 +666,34 @@
     <section id="p-portada" class="panel">
       <header class="portada py-5">
         <div class="container py-lg-4">
-          <div class="row">
-            <div class="col-lg-9">
-              <div class="seccion-etiqueta text-warning mb-3">Proyecto de Análisis y Diseño de Sistemas</div>
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <div class="portada-etiqueta mb-3"><i class="bi bi-shop"></i>Proyecto de Análisis y Diseño de Sistemas</div>
               <h1>MiniMarket Eleven</h1>
               <div class="linea my-4"></div>
-              <p class="lead opacity-75 mb-4">Estudio del Sistema de Facturación. Desarrollado con Análisis Estructurado y con Orientación a Objetos (UML).</p>
-              <div class="opacity-75">
-                <div><i class="bi bi-bank me-2"></i>Universidad Mayor de San Andrés · Carrera de Informática</div>
-                <div><i class="bi bi-people me-2"></i>Grupo:  <br> 
-                                                             <em> - Anavi Loza Ignacio Hilarion</em> <br>
-                                                             <em> - Apaza Quispe Rafael Kevin </em> <br>
-                                                             <em> - Gonzalez Marquez Mariel Nicole</em> <br>
-                                                             <em> - Huayhua Huayhua Diego Daniel</em> <br>
-                                                             <em> - Lopez Pari Cristian Josua </em> <br>
-                                                             <em> - Luna Pocori Daniela </em> <br>
-                </div>
-                <div><i class="bi bi-person-badge me-2"></i>Docente: <em>M. Sc. Miguel Cotaña Mier</em></div>
-                <div><i class="bi bi-calendar-event me-2"></i>La Paz, Bolivia · 2026</div>
+              <p class="lead opacity-90 mb-4" style="max-width: 650px;">Estudio integral del Sistema de Facturación e Inventario. Desarrollado bajo Análisis Estructurado y Orientación a Objetos (UML).</p>
+              <div class="d-flex flex-wrap gap-3 mt-4">
+                <button class="btn btn-naranja btn-lg px-4" data-ir="contenido"><i class="bi bi-list-ul me-2"></i>Ver tabla de contenido</button>
+                <button class="btn btn-outline-light btn-lg px-4" data-ir="introduccion"><i class="bi bi-book-half me-2"></i>Empezar a leer</button>
               </div>
-              <div class="d-flex flex-wrap gap-2 mt-4">
-                <button class="btn btn-warning btn-lg" data-ir="contenido">Ver tabla de contenido</button>
-                <button class="btn btn-outline-light btn-lg" data-ir="introduccion">Empezar a leer</button>
+            </div>
+            <div class="col-lg-4">
+              <div class="portada-meta small">
+                <div class="fw-bold text-uppercase mb-2" style="color: #ffd5b5; letter-spacing: .06em; font-size: .75rem;">Datos académicos</div>
+                <div class="mb-2"><i class="bi bi-bank me-2 text-naranja"></i><strong>UMSA</strong> · Carrera de Informática</div>
+                <div class="mb-2"><i class="bi bi-person-badge me-2 text-naranja"></i>Docente: <em>M. Sc. Miguel Cotaña Mier</em></div>
+                <div class="mb-3"><i class="bi bi-calendar-event me-2 text-naranja"></i>La Paz, Bolivia · 2026</div>
+                <div class="border-top border-light border-opacity-25 pt-2">
+                  <div class="fw-semibold mb-1"><i class="bi bi-people me-2 text-naranja"></i>Integrantes del grupo:</div>
+                  <ul class="list-unstyled mb-0 opacity-90 ps-3" style="line-height: 1.65;">
+                    <li>• Anavi Loza Ignacio Hilarion</li>
+                    <li>• Apaza Quispe Rafael Kevin</li>
+                    <li>• Gonzalez Marquez Mariel Nicole</li>
+                    <li>• Huayhua Huayhua Diego Daniel</li>
+                    <li>• Lopez Pari Cristian Josua</li>
+                    <li>• Luna Pocori Daniela</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -934,8 +1324,8 @@
         <hr>
 
         <div class="d-flex gap-3 flex-wrap small">
-          <span>🟣 Actividad</span>
-          <span>🟠 Entrega o hito</span>
+          <span class="d-inline-flex align-items-center gap-2"><span style="width:12px;height:12px;border-radius:50%;background:var(--tienda-primario);display:inline-block;"></span>Actividad</span>
+          <span class="d-inline-flex align-items-center gap-2"><span style="width:12px;height:12px;border-radius:50%;background:var(--eleven-naranja);display:inline-block;"></span>Entrega o hito</span>
         </div>
       </div>
     </div>
@@ -1074,17 +1464,17 @@
         <!-- Pestañas de niveles -->
         <ul class="nav nav-pills mb-4" id="dfdTabs" role="tablist">
           <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="nivel0-tab" data-bs-toggle="tab" data-bs-target="#nivel0" type="button" role="tab">
+            <button class="nav-link active" id="nivel0-tab" data-bs-toggle="tab" data-bs-target="#nivel0" type="button" role="tab" data-pos="top" data-desc="Vista general del Sistema de Facturación MiniMarket y sus flujos con Cliente, Empleado, Jefa y Proveedor.">
               Nivel 0
             </button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link" id="nivel1-tab" data-bs-toggle="tab" data-bs-target="#nivel1" type="button" role="tab">
+            <button class="nav-link" id="nivel1-tab" data-bs-toggle="tab" data-bs-target="#nivel1" type="button" role="tab" data-pos="top" data-desc="5 procesos principales (ventas, caja, inventario, compras y reportes) vinculados a los almacenes D1–D9.">
               Nivel 1
             </button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link" id="nivel2-tab" data-bs-toggle="tab" data-bs-target="#nivel2" type="button" role="tab">
+            <button class="nav-link" id="nivel2-tab" data-bs-toggle="tab" data-bs-target="#nivel2" type="button" role="tab" data-pos="top" data-desc="Desglose de los subprocesos internos de cada uno de los 5 procesos del Nivel 1 y sus flujos.">
               Nivel 2
             </button>
           </li>
@@ -1242,13 +1632,14 @@
         <div id="contenedor-especificacion">
           <div id="esp">
             <style>
-            #esp{font-family:system-ui,sans-serif;max-width:850px;margin:auto;color:#1f2937;text-align:left}
-            #esp h2{background:#166534;color:#fff;padding:10px 16px;border-radius:8px;margin:24px 0 12px}
-            #esp h3{color:#166534;border-bottom:2px solid #86efac;padding-bottom:4px;margin:20px 0 10px}
-            #esp details{background:#f0fdf4;border:1px solid #bbf7d0;border-left:6px solid #22c55e;border-radius:8px;margin:8px 0;padding:12px 16px}
-            #esp summary{cursor:pointer;font-weight:600;color:#14532d}
-            #esp p{margin:10px 0 0;line-height:1.5}
-            #esp b{color:#15803d}
+            #esp{font-family:'Plus Jakarta Sans',system-ui,sans-serif;max-width:880px;margin:auto;color:#1f2937;text-align:left}
+            #esp h2{background:var(--tienda-primario);color:#fff;padding:11px 18px;border-radius:10px;border-left:5px solid var(--eleven-naranja);margin:24px 0 12px;font-size:1.25rem;font-weight:700}
+            #esp h3{color:var(--tienda-primario-oscuro);border-bottom:2px solid #cbe0d7;padding-bottom:5px;margin:22px 0 10px;font-size:1.08rem;font-weight:700}
+            #esp details{background:#ffffff;border:1px solid var(--borde-suave);border-left:5px solid var(--tienda-primario);border-radius:10px;margin:8px 0;padding:12px 16px;box-shadow:0 2px 8px rgba(13,43,34,0.04)}
+            #esp details[open]{background:var(--tienda-fondo-suave);border-left-color:var(--eleven-naranja)}
+            #esp summary{cursor:pointer;font-weight:600;color:var(--tienda-primario-profundo)}
+            #esp p{margin:10px 0 0;line-height:1.55;font-size:0.93rem}
+            #esp b{color:var(--tienda-primario)}
             </style>
 
             <script type="text/plain" id="datos">
@@ -1737,7 +2128,10 @@
       <div class="container">
         <div class="seccion-etiqueta text-tienda">Modelo de comportamiento</div>
         <h2 class="seccion-titulo mb-4">Diagrama entidad-relación</h2>
-          <img src="./imagenes/Mentidadrelacion.jpg" style="height: 600px; margin: auto; border: 5px;"> 
+        <figure class="card p-3 text-center shadow-sm">
+          <img src="./imagenes/Mentidadrelacion.jpg" alt="Diagrama Entidad-Relación de MiniMarket Eleven" class="img-fluid rounded border bg-white mx-auto" style="max-height: 640px; object-fit: contain;">
+          <figcaption class="small text-muted mt-2">Figura: Diagrama Entidad-Relación (7 entidades principales y sus relaciones 1:N y N:M).</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -1745,23 +2139,21 @@
       <div class="container">
         <div class="seccion-etiqueta text-tienda">Modelo de comportamiento</div>
         <h2 class="seccion-titulo mb-4">Modelo relacional</h2>
-          <img src="./imagenes/relacional.jpeg" style="height: 440px;">
+        <figure class="card p-3 text-center shadow-sm">
+          <img src="./imagenes/relacional.jpeg" alt="Modelo Relacional de MiniMarket Eleven" class="img-fluid rounded border bg-white mx-auto" style="max-height: 560px; object-fit: contain;">
+          <figcaption class="small text-muted mt-2">Figura: Modelo Relacional normalizado de 10 tablas con claves primarias (PK) y foráneas (FK).</figcaption>
+        </figure>
       </div>
     </section>
 
 
     <!-- III. ORIENTADO A OBJETOS -->
     <section id="p-dcu" class="panel d-none py-5">
-      <!--- <div class="container">
+      <div class="container">
         <div class="seccion-etiqueta text-tienda">Orientado a objetos</div>
         <h2 class="seccion-titulo mb-4">Diagrama de casos de uso</h2>
-        <div class="marcador">
-          <img src="imagenes/casos-de-uso.png" alt="Diagrama de casos de uso" class="img-fluid rounded w-100">
-        </div>
-      </div>  -->
 
-
-    <!-- 2. Diagrama General de Casos de Uso -->
+        <!-- 2. Diagrama General de Casos de Uso -->
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <h4 class="h6 fw-bold text-uppercase text-muted mb-0">
                 <i class="bi bi-diagram-3-fill me-2 text-tienda"></i>2. Diagrama general de casos de uso (UML)
@@ -2443,26 +2835,47 @@
               </div>
 
             </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------- -->
+    <!-- Diagramas de clase -->
+    <section id="p-dclases" class="panel d-none py-5">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <div class="seccion-etiqueta text-tienda">Orientado a objetos</div>
+            <h2 class="seccion-titulo mb-0">Diagrama de clases</h2>
           </div>
-          <div class="tab-pane fade" id="o2" role="tabpanel"><h3 class="h5 fw-bold">Diagrama de clases</h3><p>Clases, atributos, métodos y relaciones.</p><div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí el diagrama UML</div></div></div></div>
-          <div class="tab-pane fade" id="o3" role="tabpanel"><h3 class="h5 fw-bold">Diagramas de secuencia</h3><p>Interacción entre objetos para los casos de uso principales.</p><div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí el diagrama UML</div></div></div></div>
-          <div class="tab-pane fade" id="o4" role="tabpanel"><h3 class="h5 fw-bold">Diagramas de actividades</h3><p>Flujo de trabajo de los procesos clave.</p><div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí el diagrama UML</div></div></div></div>
-          <div class="tab-pane fade" id="o5" role="tabpanel"><h3 class="h5 fw-bold">Diagramas de estados</h3><p>Ciclo de vida de los objetos más importantes.</p><div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí el diagrama UML</div></div></div></div>
-          <div class="tab-pane fade" id="o6" role="tabpanel"><h3 class="h5 fw-bold">Diagramas de componentes y de despliegue</h3><p>Arquitectura física y lógica del sistema.</p><div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí el diagrama UML</div></div></div></div>
+          <button type="button" class="btn btn-sm btn-tienda" data-bs-toggle="modal" data-bs-target="#modalDiagramaClases">
+            <i class="bi bi-arrows-fullscreen me-1"></i>Ampliar diagrama
+          </button>
+        </div>
+        <figure class="card p-3 text-center shadow-sm">
+          <img src="./imagenes/Diagramadeclases.png"
+               alt="Diagrama de Clases UML de MiniMarket Eleven"
+               class="img-fluid rounded border bg-white mx-auto"
+               style="max-height: 760px; object-fit: contain; cursor: zoom-in;"
+               data-bs-toggle="modal"
+               data-bs-target="#modalDiagramaClases">
+          <figcaption class="small text-muted mt-2">Figura: Diagrama de Clases UML de MiniMarket Eleven (10 clases, atributos, métodos, relaciones y multiplicidades).</figcaption>
+        </figure>
+
+        <div class="modal fade" id="modalDiagramaClases" tabindex="-1" aria-labelledby="modalDiagramaClasesLabel" aria-hidden="true">
+          <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title fw-bold text-tienda" id="modalDiagramaClasesLabel">Diagrama de Clases — MiniMarket Eleven</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+              </div>
+              <div class="modal-body text-center bg-light">
+                <img src="./imagenes/Diagramadeclases.png" alt="Diagrama de Clases ampliado" class="img-fluid rounded bg-white border">
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-      </section>
-
-    <!-- --------------------------------------------- -->
-    <!-- Diagramas de clase-->
-      <section id="p-dclases" class="panel d-none py-5">
-  <div class="container">
-    <div class="seccion-etiqueta text-tienda">Orientado a objetos</div>
-    <h2 class="seccion-titulo mb-4">Diagrama de clases</h2>
-      <img src="./imagenes/Diagramadeclases.png">
-  </div>
-</section>
 
       <section id="p-dcomp" class="panel d-none py-5">
         <div class="container">
@@ -2480,100 +2893,124 @@
         </div>
       </section>
 
-      <!-- Video -->
+      <!-- Video DFD -->
       <section id="p-video-dcu" class="panel d-none py-5">
-        <div class="container" style="max-width: 900px;">
-          <div class="seccion-etiqueta text-tienda">Video</div>
-          <h2 class="seccion-titulo mb-4">DFD · Diagrama de Flujo de Datos</h2>
-          <div class="row g-4">
-            <div class="col-md-6">
-              <div class="ratio ratio-16x9 shadow-sm rounded overflow-hidden">
-                <iframe
-                  src="https://www.youtube.com/embed/Suw__nKjQdY"
-                  title="DCU · Casos de uso - Parte 1"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen>
-                </iframe>
-              </div>
+        <div class="container" style="max-width: 940px;">
+          <div class="seccion-etiqueta text-tienda">Video tutorial</div>
+          <h2 class="seccion-titulo mb-2">DFD · Diagrama de Flujo de Datos</h2>
+          <p class="text-muted mb-4">Explicación en Draw.io del Diagrama de Contexto (Nivel 0), los 5 procesos principales del Nivel 1, almacenes de datos y sus subprocesos para MiniMarket Eleven.</p>
+
+          <div class="video-card">
+            <div class="ratio ratio-16x9 rounded-3 overflow-hidden border yt-player-slot"
+                 data-yt-id="XMQ1dP9nFTE"
+                 data-yt-title="Tutorial Diagrama de Flujo de Datos DFD - MiniMarket Eleven">
+              <iframe
+                src="https://www.youtube.com/embed/XMQ1dP9nFTE?rel=0"
+                title="Tutorial Diagrama de Flujo de Datos DFD - MiniMarket Eleven"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+              <span class="small text-muted"><i class="bi bi-youtube text-rojo-eleven me-1"></i>Tutorial Diagrama de Flujo de Datos (DFD)</span>
+              <a href="https://youtu.be/XMQ1dP9nFTE" target="_blank" rel="noopener" class="btn btn-sm btn-tienda">
+                <i class="bi bi-box-arrow-up-right me-1"></i>Ver en YouTube
+              </a>
             </div>
           </div>
+        </div>
       </section>
 
+      <!-- Video Diagrama de Clases -->
       <section id="p-video-dc" class="panel d-none py-5">
-        <div class="container" style="max-width: 900px;">
-          <div class="seccion-etiqueta text-tienda">Video</div>
-          <h2 class="seccion-titulo mb-4">DC · Diagrama de clases</h2>
+        <div class="container" style="max-width: 940px;">
+          <div class="seccion-etiqueta text-tienda">Video tutorial</div>
+          <h2 class="seccion-titulo mb-2">DC · Diagrama de clases</h2>
+          <p class="text-muted mb-4">Guía paso a paso en Draw.io para elaborar las 10 clases UML del sistema de MiniMarket Eleven con sus atributos, métodos, relaciones y multiplicidades.</p>
 
-          <div class="ratio ratio-16x9 shadow-sm rounded overflow-hidden">
-            <iframe
-              src="https://www.youtube.com/embed/8cFBvpgHGxY"
-              title="DC · Diagrama de clases"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen>
-            </iframe>
+          <div class="video-card">
+            <div class="ratio ratio-16x9 rounded-3 overflow-hidden border yt-player-slot"
+                 data-yt-id="nqpoPVo0vqM"
+                 data-yt-title="Diagrama de Clases UML - MiniMarket Eleven">
+              <iframe
+                src="https://www.youtube.com/embed/nqpoPVo0vqM?rel=0"
+                title="Diagrama de Clases UML - MiniMarket Eleven"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+              <span class="small text-muted"><i class="bi bi-youtube text-rojo-eleven me-1"></i>Tutorial Diagrama de Clases (UML)</span>
+              <a href="https://youtu.be/nqpoPVo0vqM" target="_blank" rel="noopener" class="btn btn-sm btn-tienda">
+                <i class="bi bi-box-arrow-up-right me-1"></i>Ver en YouTube
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
     <!-- Formulario contacto -->
-      <section id="p-contacto" class="panel d-none py-5">
-      <div class="container">
+    <section id="p-contacto" class="panel d-none py-5">
+      <div class="container" style="max-width: 720px;">
         <div class="seccion-etiqueta text-tienda">Contacto</div>
-        <h2 class="seccion-titulo mb-4">Formulario de Contacto</h2>
+        <h2 class="seccion-titulo mb-2">Formulario de Contacto</h2>
+        <p class="text-muted mb-4">¿Tienes consultas sobre el proyecto o MiniMarket Eleven? Escríbenos aquí.</p>
 
-        <form action="#" method="POST" class="p-3">
-          <!-- Nombre -->
-          <div class="mb-3">
-            <label for="nombre" class="form-label fw-semibold">Nombre</label>
-            <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre" required>
-          </div>
-
-          <!-- Contacto: Correo y Teléfono -->
-          <div class="row g-2 mb-3">
-            <div class="col-sm-6">
-              <label for="email" class="form-label fw-semibold">Correo</label>
-              <input type="email" class="form-control" id="email" name="email" placeholder="correo@ejemplo.com" required>
+        <div class="card p-4 shadow-sm">
+          <form action="#" method="POST" id="formContacto">
+            <!-- Nombre -->
+            <div class="mb-3">
+              <label for="nombre" class="form-label fw-semibold">Nombre</label>
+              <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
             </div>
-            <div class="col-sm-6">
-              <label for="telefono" class="form-label fw-semibold">Teléfono / WhatsApp</label>
-              <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Ej. 70012345">
+
+            <!-- Contacto: Correo y Teléfono -->
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label for="email" class="form-label fw-semibold">Correo</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="correo@ejemplo.com" required>
+              </div>
+              <div class="col-sm-6">
+                <label for="telefono" class="form-label fw-semibold">Teléfono / WhatsApp</label>
+                <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Ej. 76274407">
+              </div>
             </div>
-          </div>
 
-          <!-- Motivo -->
-          <div class="mb-3">
-            <label for="asunto" class="form-label fw-semibold">Motivo</label>
-            <select class="form-select" id="asunto" name="asunto" required>
-              <option value="" selected disabled>Selecciona una opción</option>
-              <option value="producto">Consulta de producto / stock</option>
-              <option value="pedido">Estado de pedido</option>
-              <option value="devolucion">Cambios o devoluciones</option>
-              <option value="otro">Otro</option>
-            </select>
-          </div>
+            <!-- Motivo -->
+            <div class="mb-3">
+              <label for="asunto" class="form-label fw-semibold">Motivo</label>
+              <select class="form-select" id="asunto" name="asunto" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option value="producto">Consulta de producto / stock</option>
+                <option value="pedido">Estado de pedido</option>
+                <option value="devolucion">Cambios o devoluciones</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
 
-          <!-- Mensaje -->
-          <div class="mb-3">
-            <label for="mensaje" class="form-label fw-semibold">Mensaje</label>
-            <textarea class="form-control" id="mensaje" name="mensaje" rows="3" placeholder="¿En qué te podemos ayudar?" required></textarea>
-          </div>
+            <!-- Mensaje -->
+            <div class="mb-4">
+              <label for="mensaje" class="form-label fw-semibold">Mensaje</label>
+              <textarea class="form-control" id="mensaje" name="mensaje" rows="4" placeholder="¿En qué te podemos ayudar?" required></textarea>
+            </div>
 
-          <!-- Botón -->
-          <div class="d-grid">
-            <button type="submit" class="btn btn-success fw-semibold">Enviar mensaje</button>
-          </div>
-      </form>
-
+            <!-- Botón -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-naranja btn-lg"><i class="bi bi-send-fill me-2"></i>Enviar mensaje</button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="bg-dark text-white-50 py-4 mt-4">
-    <div class="container d-flex flex-wrap justify-content-between gap-2 small">
-      <span>Eleven · Análisis y Diseño de Sistemas · 2026</span>
+  <div class="franja-eleven mt-5"></div>
+  <footer class="footer-eleven py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+      <span><strong class="text-white">MiniMarket Eleven</strong> · Análisis y Diseño de Sistemas · 2026</span>
       <span>Entrega, URL y defensa: 8 de diciembre de 2026</span>
     </div>
   </footer>
@@ -2642,6 +3079,37 @@ const gruposVideo = ['video-dcu','video-dc'];
         if (instancia) instancia.hide();
       });
     });
+    // Descripciones emergentes al pasar el cursor sobre los títulos de diagramas y apartados
+    document.querySelectorAll('[data-desc]').forEach(el => {
+      const tip = new bootstrap.Tooltip(el, {
+        title: el.dataset.desc,
+        placement: el.dataset.pos || 'right',
+        trigger: 'hover',
+        container: 'body',
+        customClass: 'tooltip-diagrama'
+      });
+      el.addEventListener('click', () => tip.hide());
+    });
+
+    // Evita el Error 153 de YouTube al abrir el archivo localmente (file://);
+    // cuando se publica en web (http/https) o Live Server, el reproductor incrustado funciona normalmente.
+    if (window.location.protocol === 'file:') {
+      document.querySelectorAll('.yt-player-slot').forEach(slot => {
+        const id = slot.dataset.ytId;
+        const titulo = slot.dataset.ytTitle || 'Ver video en YouTube';
+        slot.innerHTML = `
+          <a class="yt-local-preview" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg';" alt="${titulo}">
+            <div class="yt-local-overlay">
+              <div class="yt-play-btn"><i class="bi bi-play-fill"></i></div>
+              <div class="fw-bold fs-6">${titulo}</div>
+              <div class="yt-local-badge"><i class="bi bi-box-arrow-up-right me-1"></i>Haz clic para reproducir en YouTube</div>
+              <small class="opacity-75" style="max-width: 440px;">En modo archivo local (file://) YouTube bloquea el reproductor incrustado; al publicarlo en GitHub Pages / Vercel o abrirlo con Live Server se reproducirá aquí mismo.</small>
+            </div>
+          </a>`;
+      });
+    }
+
     ir(location.hash.slice(1) || 'portada', false);
   </script>
 </body>
