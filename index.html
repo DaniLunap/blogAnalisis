@@ -235,9 +235,8 @@
                 <li class="dropdown-submenu">
                   <a class="dropdown-item dropdown-toggle" href="#">MA</a>
                   <ul class="dropdown-menu menu-esquema">
-                    <li><a class="dropdown-item" href="#dd" data-ir="dd">DD · Declaración de objetivos</a></li>
+                    <li><a class="dropdown-item" href="#dd" data-ir="dd">RE · Requerimientos</a></li>
                     <li><a class="dropdown-item" href="#dg" data-ir="dg">DG · Diagrama de contexto</a></li>
-                    <li><a class="dropdown-item" href="#ld" data-ir="ld">LD · Lista de eventos</a></li>
                   </ul>
                 </li>
 
@@ -946,9 +945,105 @@
     <!-- II. ESTRUCTURADO -->
     <section id="p-dd" class="panel d-none py-5">
       <div class="container">
-        <div class="seccion-etiqueta text-tienda">Modelo ambiental</div>
-        <h2 class="seccion-titulo mb-4">Declaración de objetivos</h2>
-        <div class="marcador">Agrega aquí el contenido</div>
+        <div class="seccion-etiqueta text-tienda">Ingeniería de requerimientos</div>
+        <h2 class="seccion-titulo mb-4">Requerimientos principales del sistema</h2>
+
+        <h3 class="h5 fw-bold mb-3">Requerimientos funcionales</h3>
+        <div class="row g-4 mb-5">
+          <!-- RF-01 -->
+          <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+              <div class="card-header bg-light fw-semibold">
+                RF-01 · Gestión de ventas y facturación
+              </div>
+              <div class="card-body">
+                <ul class="mb-0">
+                  <li>Recibir solicitudes de productos, datos de facturación y pago del cliente, así como productos escaneados y tipo de venta.</li>
+                  <li>Consultar catálogo, precios y disponibilidad (<code>Producto</code> / <code>Inventario_Sucursal</code>) verificando un turno de caja activo (<code>Turno_Caja</code>).</li>
+                  <li>Registrar la venta y su detalle (<code>Venta</code>, <code>Detalle_Venta</code>) y emitir el comprobante o factura correspondiente.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- RF-02 -->
+          <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+              <div class="card-header bg-light fw-semibold">
+                RF-02 · Control de caja y turnos
+              </div>
+              <div class="card-body">
+                <ul class="mb-0">
+                  <li>Gestionar la apertura, los movimientos, el arqueo y el cierre de los turnos de caja para el empleado.</li>
+                  <li>Permitir la revisión de caja solicitada por la jefa y generar el informe de arqueo y diferencias.</li>
+                  <li>Emitir el resultado formal del cierre de turno para control administrativo.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- RF-03 -->
+          <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+              <div class="card-header bg-light fw-semibold">
+                RF-03 · Administración de productos e inventario
+              </div>
+              <div class="card-body">
+                <ul class="mb-0">
+                  <li>Registrar y modificar sucursales y productos (<code>Sucursal</code>, <code>Producto</code>) junto con precios, existencias y stock mínimo (<code>Inventario_Sucursal</code>).</li>
+                  <li>Proveer consulta rápida de precios y disponibilidad al empleado durante la atención.</li>
+                  <li>Generar alertas automáticas de stock mínimo dirigidas a la jefa.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- RF-04 -->
+          <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+              <div class="card-header bg-light fw-semibold">
+                RF-04 · Gestión de compras, proveedores y vencimientos
+              </div>
+              <div class="card-body">
+                <ul class="mb-0">
+                  <li>Administrar el registro y seguimiento de proveedores y órdenes de reposición o compra.</li>
+                  <li>Actualizar existencias tras el ingreso de mercadería en cada sucursal.</li>
+                  <li>Controlar y alertar sobre productos próximos a vencer para evitar pérdidas.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="h5 fw-bold mb-3">Requerimientos no funcionales y de control</h3>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle shadow-sm">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 15%;">Código</th>
+                <th style="width: 25%;">Categoría</th>
+                <th>Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semibold">RNF-01</td>
+                <td>Integridad y trazabilidad de datos</td>
+                <td>Mantener sincronizados los registros entre <code>Sucursal</code>, <code>Usuario / Empleado</code>, <code>Producto</code>, <code>Inventario_Sucursal</code>, <code>Turno_Caja</code>, <code>Venta</code> y <code>Detalle_Venta</code> para evitar desfases entre ventas, arqueos y stock.</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">RNF-02</td>
+                <td>Seguridad y control de roles</td>
+                <td>Restringir operaciones según el rol del usuario (Empleado vs. Jefa), asegurando que altas/modificaciones de catálogo, revisión de caja y alertas de stock correspondan al perfil autorizado.</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">RNF-03</td>
+                <td>Validación operativa</td>
+                <td>Bloquear el registro de ventas si no existe un turno de caja abierto y validar disponibilidad de stock antes de confirmar la transacción.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
