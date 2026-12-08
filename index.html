@@ -244,6 +244,7 @@
                 <li class="dropdown-submenu">
                   <a class="dropdown-item dropdown-toggle" href="#">MC</a>
                   <ul class="dropdown-menu menu-esquema">
+                    <li><a class="dropdown-item" href="#diccionario" data-ir="diccionario">DIC · Diccionario de datos</a></li>
                     <li><a class="dropdown-item" href="#dfd" data-ir="dfd">DFD · Diagramas de flujo de datos</a></li>
                   </ul>
                 </li>
@@ -953,7 +954,9 @@
       <div class="container">
         <div class="seccion-etiqueta text-tienda">Modelo ambiental</div>
         <h2 class="seccion-titulo mb-4">Diagrama de contexto</h2>
-        <div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí el diagrama</div></div></div>
+        <div class="marcador">
+          <img src="imagenes/DFD_de_Contexto.drawio.png" alt="Diagrama de contexto del modelo ambiental" class="img-fluid rounded">
+        </div>
       </div>
     </section>
 
@@ -965,13 +968,178 @@
       </div>
     </section>
 
+
     <section id="p-dfd" class="panel d-none py-5">
       <div class="container">
         <div class="seccion-etiqueta text-tienda">Modelo de comportamiento</div>
         <h2 class="seccion-titulo mb-4">Diagramas de flujo de datos</h2>
-        <div class="marcador"><div><i class="bi bi-image fs-1"></i><div>Inserta aquí los DFD</div></div></div>
+
+        <!-- Pestañas de niveles -->
+        <ul class="nav nav-pills mb-4" id="dfdTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="nivel0-tab" data-bs-toggle="tab" data-bs-target="#nivel0" type="button" role="tab">
+              Nivel 0
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="nivel1-tab" data-bs-toggle="tab" data-bs-target="#nivel1" type="button" role="tab">
+              Nivel 1
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="nivel2-tab" data-bs-toggle="tab" data-bs-target="#nivel2" type="button" role="tab">
+              Nivel 2
+            </button>
+          </li>
+        </ul>
+
+        <!-- Contenido de cada nivel -->
+        <div class="tab-content" id="dfdTabsContent">
+
+          <!-- NIVEL 0 -->
+          <div class="tab-pane fade show active" id="nivel0" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-12">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h3 class="h5 card-title">DFD Nivel 0 — Diagrama de contexto / Sistema general</h3>
+                    <p class="card-text text-muted">Descripción breve del flujo principal del sistema.</p>
+                    <div class="marcador">
+                      <img src="imagenes/DFD_de_Contexto.drawio.png" alt="DFD Nivel 0" class="img-fluid rounded">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NIVEL 1 REAL -->
+          <div class="tab-pane fade" id="nivel1" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-12">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h3 class="h5 card-title">DFD Nivel 1</h3>
+                    <p class="card-text text-muted">Son 5 procesos que muestran un desarrollo óptimo del sistema</p>
+                    <div class="marcador">
+                      <img src="imagenes/DFD_Nivel_0.png" alt="DFD Nivel 1" class="img-fluid rounded">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NIVEL 2 (varios procesos) -->
+          <div class="tab-pane fade" id="nivel2" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h3 class="h5 card-title">Subproceso 1.1 — Gestionar Ventas y Facturación</h3>
+                    <div class="marcador">
+                      <img src="imagenes/DFD_Nivel_1_proceso1.png" alt="DFD Nivel 1 Subproceso 1" class="img-fluid rounded">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h3 class="h5 card-title">Subproceso 2.1 — Controlar Caja y Turnos</h3>
+                    <div class="marcador">
+                      <img src="imagenes/DFD_Nivel1_proceso2.png" alt="DFD Nivel 1 Subproceso 2" class="img-fluid rounded">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h3 class="h5 card-title">Subproceso 3.1 — Administrar Productos e Inventario</h3>
+                    <div class="marcador">
+                      <img src="imagenes/DFD_Nivel_1_Proceso_3.png" alt="DFD Nivel 1 Subproceso 1" class="img-fluid rounded">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h3 class="h5 card-title">Subproceso 4.1 — Gestionar Compras, Proveedores y Vencimientos</h3>
+                    <div class="marcador">
+                      <img src="imagenes/DFD_Nivel_1_Proceso_4.png" alt="DFD Nivel 1 Subproceso 1" class="img-fluid rounded">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h3 class="h5 card-title">Subproceso 5.1 — Generar Reportes Gerenciales</h3>
+                    <div class="marcador">
+                      <img src="imagenes/DFD_Nivel_1_Proceso_5.png" alt="DFD Nivel 1 Subproceso 1" class="img-fluid rounded">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
+
+
+    <!-- Diccionario de Datos-->
+    <section id="p-diccionario" class="panel d-none py-5">
+      <div class="container">
+        <div class="seccion-etiqueta text-tienda">Modelo de comportamiento</div>
+        <h2 class="seccion-titulo mb-4">Diccionario de datos</h2>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Parte 1 — Flujos de datos</h3>
+                <div class="marcador">
+                  <img src="img/diccionario/dd-1.png" alt="Diccionario de datos parte 1" class="img-fluid rounded">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Parte 2 — Estructuras y elementos</h3>
+                <div class="marcador">
+                  <img src="img/diccionario/dd-2.png" alt="Diccionario de datos parte 2" class="img-fluid rounded">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Parte 3 — Almacenes</h3>
+                <div class="marcador">
+                  <img src="img/diccionario/dd-3.png" alt="Diccionario de datos parte 3" class="img-fluid rounded">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
     <!-- III. ORIENTADO A OBJETOS -->
     <section id="p-dcu" class="panel d-none py-5">
         <div class="container">
